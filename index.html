@@ -234,8 +234,8 @@
                             <span>Zweryfikowanych miejscówek</span>
                         </div>
                         <div class="flex items-center gap-2">
-                            <span class="w-7 h-7 rounded-full bg-sage-100 text-sage-600 flex items-center justify-center font-bold">14+</span>
-                            <span>Klinik i gabinetów wet. (24/7)</span>
+                            <span class="w-7 h-7 rounded-full bg-sage-100 text-sage-600 flex items-center justify-center font-bold">+</span>
+                            <span>Własna baza polecanych weterynarzy</span>
                         </div>
                         <div class="flex items-center gap-2">
                             <span class="w-7 h-7 rounded-full bg-mustard-400/30 text-bark-900 flex items-center justify-center">
@@ -263,7 +263,7 @@
                 <button onclick="switchMode('vets', false)" id="main-tab-vets" class="px-5 py-3.5 rounded-2xl text-sm font-bold transition-all bg-transparent text-bark-800 hover:bg-white/70 flex items-center justify-center gap-2.5">
                     <i data-lucide="stethoscope" class="w-4 h-4 text-sage-600"></i>
                     <span>Gabinety Weterynaryjne</span>
-                    <span id="vets-badge-count" class="text-xs px-2 py-0.5 rounded-full bg-sage-600/15 text-sage-700">14</span>
+                    <span id="vets-badge-count" class="text-xs px-2 py-0.5 rounded-full bg-sage-600/15 text-sage-700">0</span>
                 </button>
             </div>
 
@@ -914,444 +914,191 @@
     <!-- SKRYPT LOGIKI APLIKACJI -->
     <script>
         // =========================================================================
-        // 1. BAZA PRAWDZIWYCH, KULTOWYCH MIEJSC PRZYJAZNYCH PSOM W POLSCE
+        // 1A. BAZA MIEJSC PRZYJAZNYCH PSOM W POLSCE
         // =========================================================================
         const initialPlaces = [
             {
                 id: 1,
-                name: "Plaża dla psów w Gdyni Orłowie",
+                name: "Plaża dla psów w Gdyni Orłowie (wejście 18/19)",
                 category: "Plaże & Jeziora",
                 region: "Pomorze",
-                address: "Gdynia Orłowo, wejścia na plażę nr 18 oraz nr 19 (ok. 100 m w stronę Sopotu)",
+                address: "Gdynia Orłowo, wejścia na plażę nr 18 i 19 (przy Kolibkach)",
                 rating: "4.9",
-                reviewsCount: 342,
-                image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80",
-                description: "Jedna z najbardziej kultowych i lubianych psich plaż nad polskim morzem. Wyznaczony odcinek wybrzeża z malowniczym widokiem na Klif Orłowski, gdzie czworonogi mogą legalnie biegać bez smyczy przez cały rok i pływać w Bałtyku.",
-                rules: "W wyznaczonej strefie pies może biegać luzem pod kontrolą opiekuna. W okresie letnim (1 maja – 30 września) poza strefą obowiązuje zakaz wprowadzania psów na plaże strzeżone.",
-                tip: "Przyjdźcie wcześnie rano o wschodzie słońca – światło przy Klifie Orłowskim jest magiczne, a plaża niemal pusta!",
+                reviewsCount: 142,
+                image: "https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=900&q=80",
+                description: "Jedna z najbardziej lubianych całorocznych plaż dla psów nad polskim morzem. Szeroki pas piasku u podnóża klifu w Kolibkach pozwala na swobodne bieganie i kąpiele w Bałtyku.",
+                rules: "Całoroczny wstęp z psem. Na wyznaczonym odcinku psy mogą biegać bez smyczy pod pełną kontrolą opiekuna.",
+                tip: "Przy wejściu nr 18 znajdują się dystrybutory z woreczkami oraz kosze. Najmniej tłoczno jest rano przed 9:00.",
                 amenities: ["Bez smyczy / Ogrodzone", "Darmowy wstęp dla psa"]
             },
             {
                 id: 2,
-                name: "Karkonoski Park Narodowy – Szlak na Szrenicę",
+                name: "Szlak na Szrenicę i Śnieżne Kotły (Karkonoski PN)",
                 category: "Góry & Szlaki",
                 region: "Dolny Śląsk",
-                address: "Szklarska Poręba – Wodospad Kamieńczyka – Hala Szrenicka – Szrenica (1362 m n.p.m.)",
+                address: "Szklarska Poręba, wejście na szlak czerwony / żółty w KPN",
                 rating: "4.9",
-                reviewsCount: 289,
-                image: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80",
-                description: "Karkonoski Park Narodowy to jeden z nielicznych parków narodowych w Polsce otwartych dla turystów z psami! Trasa z Szklarskiej Poręby na Szrenicę i dalej grzbietem w stronę Śnieżnych Kotłów oferuje zapierające dech panoramy.",
-                rules: "Pies musi znajdować się na smyczy na całym terenie KPN (zalecany również kaganiec w zatłoczonych miejscach i schroniskach). Obowiązuje bilet wstępu do KPN.",
-                tip: "W schronisku na Hali Szrenickiej oraz w Samotni psy są mile widziane w przedsionku i na tarasie, gdzie zawsze czeka świeża woda.",
-                amenities: ["Woda i smaczki", "Darmowy wstęp dla psa"]
+                reviewsCount: 118,
+                image: "https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=900&q=80",
+                description: "Karkonoski Park Narodowy jest jednym z nielicznych parków narodowych w Polsce niemal w całości otwartych dla turystów z psami. Widoki ze Śnieżnych Kotłów zapierają dech!",
+                rules: "Pies musi znajdować się na smyczy (zalecany kaganiec w schroniskach i kolejce linowej). Obowiązuje bilet wstępu do KPN.",
+                tip: "Zwróć uwagę na kamieniste odcinki szlaku – w upalne dni skały mocno się nagrzewają. Zabierz zapas wody dla psa.",
+                amenities: ["Woda i smaczki"]
             },
             {
                 id: 3,
-                name: "STOR Cafe (Powiśle & Bracka)",
+                name: "Kawiarnia STOR (Bracka & Tamka)",
                 category: "Kawiarnie & Gastro",
                 region: "Mazowsze",
-                address: "Warszawa, ul. Tamka 33 (Powiśle) oraz ul. Bracka 18 (Śródmieście)",
+                address: "Warszawa, ul. Tamka 33 / ul. Bracka 18",
                 rating: "4.8",
-                reviewsCount: 215,
-                image: "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=900&q=80",
-                description: "Legendarna warszawska kawiarnia specialty z mnóstwem zieleni, domowymi wypiekami i bezwarunkową miłością do psów. Bariści znają po imieniu większość stałych czworonożnych bywalców.",
-                rules: "Psy mile widziane zarówno wewnątrz lokalu, jak i w ogródku. Wskazana smycz ze względu na kameralną przestrzeń.",
-                tip: "Zapytaj przy barze o naturalne psie ciasteczka – często czekają w słoiku przy kasie!",
+                reviewsCount: 96,
+                image: "https://images.unsplash.com/photo-1559925393-8be0ec4767c8?auto=format&fit=crop&w=900&q=80",
+                description: "Kultowa warszawska kawiarnia speciality, w której czworonogi są stałymi bywalcami. Przyjazna atmosfera, mnóstwo roślin i bariści, którzy zawsze mają pod ręką smaczki.",
+                rules: "Psy mile widziane w środku oraz w ogródku przez cały rok.",
+                tip: "Poproś baristę o miskę świeżej wody i darmowe puppuccino z bitej śmietany bez cukru!",
                 amenities: ["Woda i smaczki", "Darmowy wstęp dla psa", "Psie menu"]
             },
             {
                 id: 4,
-                name: "Chatka Górzystów (Góry Izerskie)",
-                category: "Góry & Szlaki",
-                region: "Dolny Śląsk",
-                address: "Hala Izerska, 59-850 Świeradów-Zdrój (dojście ze Świeradowa lub Jakuszyc)",
-                rating: "5.0",
-                reviewsCount: 412,
-                image: "https://images.unsplash.com/photo-1518732714860-b62714ce0c59?auto=format&fit=crop&w=900&q=80",
-                description: "Kultowe górskie schronisko na malowniczej Hali Izerskiej, słynące z najlepszych biszkoptowych naleśników z jagodami w Polsce. Łagodne, szerokie szlaki Gór Izerskich są idealne dla psów w każdym wieku.",
-                rules: "Psy są mile widziane przed schroniskiem na ogromnej polanie oraz w wyznaczonej części sali. Brak zakazu wprowadzania psów w Górach Izerskich.",
-                tip: "Idealna trasa na rozruch dla psich seniorów lub szczeniaków – z Jakuszyc prowadzi tu łagodna, szeroka droga szutrowa (ok. 1,5h spaceru).",
-                amenities: ["Woda i smaczki", "Darmowy wstęp dla psa"]
+                name: "Plaża dla psów w Sopocie (wejścia 43–45)",
+                category: "Plaże & Jeziora",
+                region: "Pomorze",
+                address: "Sopot Karlikowo, wejścia na plażę nr 43, 44 i 45",
+                rating: "4.8",
+                reviewsCount: 109,
+                image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80",
+                description: "Dedykowany odcinek sopockiej plaży dostępny dla psów również w szczycie sezonu letniego (od maja do września). Świetne miejsce na psie integracje nad wodą.",
+                rules: "W sezonie letnim wstęp z psem dozwolony wyłącznie na wyznaczonym odcinku (wejścia 43–45). Poza sezonem cała plaża otwarta.",
+                tip: "Tuż obok przebiega nadmorska ścieżka spacerowa w cieniu sosen – idealna na schłodzenie po plażowaniu.",
+                amenities: ["Bez smyczy / Ogrodzone", "Darmowy wstęp dla psa"]
             },
             {
                 id: 5,
-                name: "Plaża dla psów w Sopocie (Koliba)",
-                category: "Plaże & Jeziora",
-                region: "Pomorze",
-                address: "Sopot, wejścia na plażę nr 43–45 (okolice restauracji Koliba / granica z Gdańskiem)",
-                rating: "4.8",
-                reviewsCount: 198,
-                image: "https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=900&q=80",
-                description: "Szeroka, czysta i bardzo zadbana plaża dla psów w Sopocie, wyposażona w kosze na psie odchody i dystrybutory woreczków. Świetnie skomunikowana z nadmorskim parkiem spacerowym.",
-                rules: "Strefa dostępna dla psów przez cały rok. W sezonie letnim psy mogą przebywać na plaży w Sopocie wyłącznie w wyznaczonym sektorze (wejścia 43–45).",
-                tip: "Tuż obok znajduje się przyjazna psom restauracja Koliba, gdzie można zjeść obiad na tarasie z widokiem na morze.",
-                amenities: ["Bez smyczy / Ogrodzone", "Darmowy wstęp dla psa", "Woda i smaczki"]
+                name: "Chatka Górzystów i Hala Izerska",
+                category: "Góry & Szlaki",
+                region: "Dolny Śląsk",
+                address: "Świeradów-Zdrój / Jakuszyce, Góry Izerskie",
+                rating: "5.0",
+                reviewsCount: 164,
+                image: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80",
+                description: "Łagodne, szerokie szutrowe trasy prowadzące przez malowniczą Halę Izerską prosto do legendarnego schroniska słynącego z najlepszych naleśników z jagodami w Polsce.",
+                rules: "Góry Izerskie nie leżą w parku narodowym – idealne miejsce dla psich seniorów i szczeniaków.",
+                tip: "W Chatce Górzystów przed wejściem zawsze stoi kilka dużych misek ze świeżą źródlaną wodą.",
+                amenities: ["Woda i smaczki", "Darmowy wstęp dla psa"]
             },
             {
                 id: 6,
-                name: "Pole Mokotowskie",
+                name: "Pole Mokotowskie (po rewitalizacji)",
                 category: "Parki & Wybiegi",
                 region: "Mazowsze",
-                address: "Warszawa, al. Niepodległości / ul. Batorego / ul. Żwirki i Wigury",
+                address: "Warszawa, al. Niepodległości / ul. Żwirki i Wigury",
                 rating: "4.8",
-                reviewsCount: 510,
-                image: "https://images.unsplash.com/photo-1601758124510-52d02ddb7cbd?auto=format&fit=crop&w=900&q=80",
-                description: "Zielone serce Warszawy i prawdziwy raj dla psiarzy po gruntownej rewitalizacji. Rozległe polany, znaturalizowane stawy z bezpiecznym zejściem do wody dla psów oraz liczne psiolubne puby wokół parku.",
-                rules: "W strefach rekreacyjnych psy na smyczy, natomiast na wielu polanach odbywają się codziennie integracyjne spotkania psiarzy. W okolicy działa kilka świetnych lokali (np. Jeff's, Lolek).",
-                tip: "Odwiedźcie nową strefę wodną w zachodniej części parku – psy uwielbiają tam brodzić w upalne dni.",
+                reviewsCount: 215,
+                image: "https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=900&q=80",
+                description: "Zielone serce Warszawy po wielkiej modernizacji – z naturalnymi zbiornikami wodnymi, łąkami kwietnymi i strefami do odpoczynku w otoczeniu psiolubnych pubów.",
+                rules: "W strefach spacerowych wymagana smycz; w wyznaczonych strefach psich wybiegów można puścić psa luzem.",
+                tip: "Po długim spacerze zajrzyjcie do pobliskiej Lolek Grill & Bar – ogródek jest w 100% psiolubny.",
                 amenities: ["Woda i smaczki", "Darmowy wstęp dla psa"]
             },
             {
                 id: 7,
-                name: "Leśny Glamping & Osada dla Psiarzy na Mazurach",
-                category: "Noclegi & Glamping",
-                region: "Mazury",
-                address: "Okolice Rucianego-Nidy i Puszczy Piskiej, Warmińsko-Mazurskie",
-                rating: "5.0",
-                reviewsCount: 146,
-                image: "https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?auto=format&fit=crop&w=900&q=80",
-                description: "Kameralne domki całoroczne i namioty glampingowe stworzone wyłącznie z myślą o gościach z psami. Każdy domek posiada własną, wysoką, szczelnie ogrodzoną działkę oraz bezpośredni dostęp do lasu i jeziora.",
-                rules: "Psy przebywają całkowicie za darmo, bez limitu liczby psów na domek! Brak wymagań dotyczących rasy czy wielkości.",
-                tip: "Na powitanie każdy pies dostaje pakiet naturalnych gryzaków, legowisko ortopedyczne oraz ręcznik do wycierania łap po kąpieli w jeziorze.",
-                amenities: ["Bez smyczy / Ogrodzone", "Darmowy wstęp dla psa", "Woda i smaczki", "Psie menu"]
+                name: "Zakrzówek i Skałki Twardowskiego",
+                category: "Parki & Wybiegi",
+                region: "Małopolska",
+                address: "Kraków, ul. Wyłom / ul. Twardowskiego",
+                rating: "4.7",
+                reviewsCount: 88,
+                image: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80",
+                description: "Malownicze leśne ścieżki wokół turkusowego zalewu w Krakowie. Świetne miejsce na dłuższy, urozmaicony spacer z widokiem na wapienne klify.",
+                rules: "Na terenie parku obowiązuje smycz. Zakaz wprowadzania psów na pływające baseny kąpieliska.",
+                tip: "Wybierzcie mniej uczęszczane ścieżki leśne od strony ul. Wyłom – jest tam znacznie spokojniej niż przy głównym tarasie.",
+                amenities: ["Darmowy wstęp dla psa"]
             },
             {
                 id: 8,
-                name: "Bulwary Wiślane & Zakrzówek (część parkowa)",
-                category: "Parki & Wybiegi",
-                region: "Małopolska",
-                address: "Kraków, Bulwar Czerwieński / Bulwar Inflancki oraz Park Zakrzówek",
-                rating: "4.7",
-                reviewsCount: 380,
-                image: "https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=900&q=80",
-                description: "Najpopularniejsza trasa spacerowa w Krakowie z widokiem na Zamek Królewski na Wawelu, połączona z malowniczymi ścieżkami spacerowymi wokół skałek Zakrzówka.",
-                rules: "Na bulwarach oraz ścieżkach leśnych Zakrzówka obowiązuje smycz (na samych pomostach kąpieliska Zakrzówek obowiązuje zakaz wprowadzania psów – spacerujemy górnymi alejkami).",
-                tip: "Po spacerze wstąpcie na Kazimierz (np. do kawiarni Massolit Books & Cafe lub Cytat Cafe), gdzie psy są zawsze ciepło witane.",
-                amenities: ["Woda i smaczki", "Darmowy wstęp dla psa"]
+                name: "Mazurska Osada Glamping (Ogrodzone działki)",
+                category: "Noclegi & Glamping",
+                region: "Mazury",
+                address: "Okolice Mikołajek i Rynu, Kraina Wielkich Jezior",
+                rating: "4.9",
+                reviewsCount: 74,
+                image: "https://images.unsplash.com/photo-1499696010180-025ef6e1a8f9?auto=format&fit=crop&w=900&q=80",
+                description: "Komfortowe jurty i domki całoroczne stworzone z myślą o opiekunach psów. Każdy domek posiada własny, szczelnie ogrodzony ogródek (siatka 160 cm), gdzie pies biega bezpiecznie luzem.",
+                rules: "Psy nocują bez dodatkowych opłat! Brak limitu wielkości czy liczby psów na domek.",
+                tip: "Na powitanie na każdego czworonoga czeka legowisko, ręcznik do wycierania łap i pakiet naturalnych gryzaków.",
+                amenities: ["Woda i smaczki", "Bez smyczy / Ogrodzone", "Darmowy wstęp dla psa", "Psie menu"]
             },
             {
                 id: 9,
-                name: "Plaża dla psów w Świnoujściu",
+                name: "Psia Plaża w Świnoujściu (przy wiatraku Stawa Młyny)",
                 category: "Plaże & Jeziora",
-                region: "Pomorze",
-                address: "Świnoujście, odcinek plaży w kierunku falochronu zachodniego i wiatraka Stawa Młyny",
+                region: "Zachodniopomorskie",
+                address: "Świnoujście, wejście od ul. Uzdrowiskowej (w kierunku falochronu)",
                 rating: "4.9",
-                reviewsCount: 274,
+                reviewsCount: 131,
                 image: "https://images.unsplash.com/photo-1534361960057-19889db9621e?auto=format&fit=crop&w=900&q=80",
-                description: "Najszersza piaszczysta plaża w Polsce oferuje specjalnie wydzielony, długi sektor dla psów. Miękki, drobny piasek i łagodne zejście do wody sprawiają, że to wymarzone miejsce na długie aportowanie.",
-                rules: "Wyznaczona strefa dla psów oznaczona tablicami informacyjnymi. Zapewnione kosze i woreczki na nieczystości.",
-                tip: "Połączcie plażowanie ze spacerem pod kultowy wiatrak Stawa Młyny na końcu falochronu!",
+                description: "Najszersza plaża w Polsce z wydzielonym, bardzo dużym odcinkiem dla psów i ich opiekunów tuż obok kultowego wiatraka Stawa Młyny.",
+                rules: "Całoroczny dostęp dla psów. Na miejscu stoją kosze na psie odchody oraz tablice informacyjne.",
+                tip: "Spacer brzegiem morza do samej Stawy Młyny o zachodzie słońca to obowiązkowy punkt wizyty!",
                 amenities: ["Bez smyczy / Ogrodzone", "Darmowy wstęp dla psa"]
             },
             {
                 id: 10,
-                name: "Beskid Śląski: Szyndzielnia i Klimczok",
+                name: "Beskid Śląski – Szlak na Błatnią z Brennej",
                 category: "Góry & Szlaki",
                 region: "Śląsk",
-                address: "Bielsko-Biała (Olszówka) – Szyndzielnia (1028 m) – Klimczok (1117 m)",
+                address: "Brenna Centrum / Jaworze, Beskid Śląski",
                 rating: "4.8",
-                reviewsCount: 263,
+                reviewsCount: 92,
                 image: "https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=900&q=80",
-                description: "Ulubiony weekendowy cel mieszkańców Śląska i Podbeskidzia. Beskid Śląski nie jest parkiem narodowym, dzięki czemu wszystkie szlaki są w pełni otwarte dla wędrowców z psami.",
-                rules: "Psy na szlakach leśnych powinny być prowadzone na smyczy. W kolejce gondolowej na Szyndzielnię pies musi mieć kaganiec i smycz (obowiązuje bilet dla psa).",
-                tip: "W Schronisku PTTK na Klimczoku znajduje się poidło dla psów przed wejściem oraz duża polana idealna na odpoczynek.",
+                description: "Przyjemny, leśny szlak prowadzący na rozległą polanę szczytową Błatniej (917 m n.p.m.) z panoramicznym widokiem na Beskidy i Tatry.",
+                rules: "Poza rezerwatami przyrody psy mogą wędrować na smyczy; przy schronisku PTTK Błatnia dostępny jest duży ogródek.",
+                tip: "Po drodze płynie kilka górskich strumieni, w których pies może się ochłodzić.",
                 amenities: ["Woda i smaczki", "Darmowy wstęp dla psa"]
             },
             {
                 id: 11,
-                name: "Bieszczady: Jezioro Solińskie i Rezerwat Sine Wiry",
-                category: "Góry & Szlaki",
-                region: "Podkarpacie",
-                address: "Polańczyk / Solina oraz ścieżka przyrodnicza Sine Wiry (okolice Wetliny/Cisnej)",
-                rating: "4.9",
-                reviewsCount: 192,
-                image: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80",
-                description: "Choć na teren Bieszczadzkiego Parku Narodowego nie wolno wchodzić z psem, całe Bieszczady wokół Jeziora Solińskiego, pasmo Otrytu czy malownicze Sine Wiry stoją przed psiarzami otworem!",
-                rules: "Pies na smyczy ze względu na bogatą dziką zwierzynę w lasach bieszczadzkich.",
-                tip: "W Cisnej zajrzyjcie do słynnej karczmy Siekierezada (ogródek jest bardzo psiolubny), a nad Soliną można wynająć rowerek wodny z psem.",
-                amenities: ["Darmowy wstęp dla psa", "Woda i smaczki"]
+                name: "Pies Czy Suka – Koncept & Bistro",
+                category: "Kawiarnie & Gastro",
+                region: "Mazowsze",
+                address: "Warszawa, ul. Szpitalna 8a",
+                rating: "4.7",
+                reviewsCount: 83,
+                image: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80",
+                description: "Wyjątkowe miejsce łączące restaurację, kawiarnię i autorski sklep z akcesoriami dla psów. Tutaj to ludzie są gośćmi w świecie czworonogów.",
+                rules: "Wszystkie psy mile widziane wewnątrz lokalu.",
+                tip: "W karcie znajdziecie specjalne dania przygotowane przez psiego dietetyka!",
+                amenities: ["Woda i smaczki", "Darmowy wstęp dla psa", "Psie menu"]
             },
             {
                 id: 12,
-                name: "Jezioro Rusałka i Lasek Marceliński",
+                name: "Park Cytadela w Poznaniu",
                 category: "Parki & Wybiegi",
                 region: "Wielkopolska",
-                address: "Poznań, ul. Golęcińska / Lasek Marceliński (ul. Strzegomska)",
-                rating: "4.7",
-                reviewsCount: 230,
-                image: "https://images.unsplash.com/photo-1537151608828-ea2b11777ee8?auto=format&fit=crop&w=900&q=80",
-                description: "Zielone płuca Poznania! Pętla wokół Jeziora Rusałka (ok. 3,5 km) oraz pobliski Lasek Marceliński z jednym z najlepszych ogrodzonych wybiegów dla psów w Wielkopolsce.",
-                rules: "W Lasku Marcelińskim znajduje się duży, ogrodzony wybieg z przeszkodami agility, gdzie psy mogą biegać bez smyczy.",
-                tip: "Na poznańskich Jeżycach (np. w kawiarni Dąbrowskiego 42 lub UNO) po spacerze dostaniecie świetną kawę i miskę wody dla pupila.",
-                amenities: ["Bez smyczy / Ogrodzone", "Darmowy wstęp dla psa", "Woda i smaczki"]
-            },
-            {
-                id: 13,
-                name: "Wyspa Słodowa i Park Szczytnicki",
-                category: "Parki & Wybiegi",
-                region: "Dolny Śląsk",
-                address: "Wrocław, Wyspa Słodowa (Śródmieście) oraz okolice Hali Stulecia",
+                address: "Poznań, al. Armii Poznań / ul. Za Cytadelą",
                 rating: "4.8",
-                reviewsCount: 310,
+                reviewsCount: 112,
                 image: "https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=900&q=80",
-                description: "Wrocław to jedno z najbardziej przyjaznych psom miast w Polsce. Wyspa Słodowa tętni życiem towarzyskim nad Odrą, a rozległy Park Szczytnicki zachwyca starodrzewem i alejkami spacerowymi.",
-                rules: "W parkach miejskich Wrocławia pies może być spuszczony ze smyczy wyłącznie w miejscach mało uczęszczanych, pod pełną kontrolą opiekuna (poza psami ras uznawanych za agresywne).",
-                tip: "W okolicach Nadodrza i Rynku znajdziecie dziesiątki psiolubnych kawiarni, m.in. Giselle French Bakery czy Etno Cafe.",
-                amenities: ["Woda i smaczki", "Darmowy wstęp dla psa"]
-            },
-            {
-                id: 14,
-                name: "Góry Stołowe – Błędne Skały i Szczeliniec (Szlak Pasterki)",
-                category: "Góry & Szlaki",
-                region: "Dolny Śląsk",
-                address: "Karłów / Pasterka, Park Narodowy Gór Stołowych",
-                rating: "4.8",
-                reviewsCount: 205,
-                image: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=900&q=80",
-                description: "Park Narodowy Gór Stołowych zezwala na wprowadzanie psów na szlaki turystyczne! Fantazyjne formacje skalne i leśne trakty wokół Pasterki to niezapomniana przygoda.",
-                rules: "Obowiązkowa smycz przez całą trasę. Uwaga: na wąskie tarasy widokowe samego Szczelińca Wielkiego i labiryntu Błędnych Skał niektóre przejścia są bardzo ciasne dla dużych psów.",
-                tip: "Zatrzymajcie się w kultowym Schronisku Pasterka – uwielbiają tam psy i serwują genialne jedzenie!",
-                amenities: ["Woda i smaczki", "Darmowy wstęp dla psa"]
-            },
-            {
-                id: 15,
-                name: "Pies Czy Suka – Koncept & Kawiarnia",
-                category: "Kawiarnie & Gastro",
-                region: "Mazowsze",
-                address: "Warszawa, ul. Szpitalna 8A / Mokotów",
-                rating: "4.9",
-                reviewsCount: 178,
-                image: "https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&w=900&q=80",
-                description: "Miejsce stworzone z myślą o czworonogach i ich opiekunach. Stylowe wnętrze, świetna kawa, psie przysmaki rzemieślnicze oraz kącik z designerskimi akcesoriami dla psów.",
-                rules: "Psy są tu najważniejszymi gośćmi! Mile widziane wszystkie rozmiary i charaktery.",
-                tip: "Idealne miejsce na psią randkę przy kawie i specjalnym psim 'puppuccino' z bitą śmietaną bez laktozy.",
-                amenities: ["Woda i smaczki", "Darmowy wstęp dla psa", "Psie menu"]
+                description: "Ogromny, niemal 100-hektarowy park w centrum Poznania z ogrodzonym psim wybiegiem, rozległymi polanami i klimatycznymi kawiarniami w parku.",
+                rules: "Na terenie parku obowiązuje smycz, natomiast na ogrodzonym wybiegu psy mogą bawić się bez smyczy.",
+                tip: "W weekendy rano spotyka się tu bardzo przyjazna grupa poznańskich psiarzy.",
+                amenities: ["Woda i smaczki", "Bez smyczy / Ogrodzone", "Darmowy wstęp dla psa"]
             }
         ];
 
         // =========================================================================
-        // 1B. BAZA RENOMOWANYCH GABINETÓW I KLINIK WETERYNARYJNYCH W POLSCE
+        // 1B. BAZA GABINETÓW WETERYNARYJNYCH (PUSTA NA START – DO DODANIA PRZEZ UŻYTKOWNIKA)
         // =========================================================================
-        const initialVets = [
-            {
-                id: 101,
-                name: "Klinika Weterynaryjna Multiwet",
-                doctor: "Zespół specjalistów pod kier. dr n. wet. Marka Galantego",
-                city: "Warszawa",
-                region: "Mazowsze",
-                address: "Warszawa (Mokotów), ul. Gagarina 5",
-                phone: "+48 22 841 44 40",
-                hours: "Całodobowo 24/7 (również w niedziele i święta)",
-                is24h: true,
-                isCommunity: false,
-                specialties: ["Całodobowe 24/7 / Pogotowie", "Chirurgia i Ortopedia", "Kardiologia", "Diagnostyka (RTG/USG/MRI)", "Interna i Profilaktyka"],
-                features: ["Dyżur 24/7", "Szpital / OIOM", "Parking pod kliniką"],
-                description: "Jedna z najbardziej znanych całodobowych klinik referencyjnych w Polsce z pełnym zapleczem szpitalnym, własnym laboratorium, tomografem komputerowym, RTG cyfrowym oraz dyżurem chirurgicznym przez całą dobę."
-            },
-            {
-                id: 102,
-                name: "Klinika Weterynaryjna Bemowo",
-                doctor: "Zespół lekarzy specjalistów (chirurgia, okulistyka, interna)",
-                city: "Warszawa",
-                region: "Mazowsze",
-                address: "Warszawa (Bemowo), ul. Powstańców Śląskich 101",
-                phone: "+48 22 638 39 14",
-                hours: "Całodobowo 24/7 – ostry dyżur i szpital",
-                is24h: true,
-                isCommunity: false,
-                specialties: ["Całodobowe 24/7 / Pogotowie", "Chirurgia i Ortopedia", "Stomatologia", "Okulistyka", "Interna i Profilaktyka"],
-                features: ["Dyżur 24/7", "Szpital / OIOM", "Parking pod kliniką"],
-                description: "Renomowana warszawska klinika działająca 24/7 z oddziałem szpitalnym, bankiem krwi oraz szerokim zespołem konsultantów z zakresu okulistyki, stomatologii i chirurgii miękkiej."
-            },
-            {
-                id: 103,
-                name: "Klinika Weterynaryjna Teodorowscy",
-                doctor: "lek. wet. Krzysztof Teodorowski & zespół neurochirurgów",
-                city: "Mikołów",
-                region: "Śląsk",
-                address: "Mikołów (aglomeracja śląska), ul. Żwirki i Wigury 5",
-                phone: "+48 32 738 40 41",
-                hours: "Całodobowo 24/7 – szpital i diagnostyka zaawansowana",
-                is24h: true,
-                isCommunity: false,
-                specialties: ["Całodobowe 24/7 / Pogotowie", "Chirurgia i Ortopedia", "Diagnostyka (RTG/USG/MRI)", "Interna i Profilaktyka"],
-                features: ["Dyżur 24/7", "Szpital / OIOM", "Parking pod kliniką"],
-                description: "Wiodący ośrodek referencyjny na Śląsku znany w całej Polsce z zaawansowanej neurologii, neurochirurgii, rezonansu magnetycznego (MRI), tomografii oraz profesjonalnej rehabilitacji psów."
-            },
-            {
-                id: 104,
-                name: "Klinika Weterynaryjna Arka",
-                doctor: "Zespół specjalistów onkologii, kardiologii i chirurgii",
-                city: "Kraków",
-                region: "Małopolska",
-                address: "Kraków (Bieżanów-Prokocim), ul. Chłopska 2A",
-                phone: "+48 12 658 83 65",
-                hours: "Całodobowo 24/7 – szpital i pogotowie weterynaryjne",
-                is24h: true,
-                isCommunity: false,
-                specialties: ["Całodobowe 24/7 / Pogotowie", "Kardiologia", "Chirurgia i Ortopedia", "Diagnostyka (RTG/USG/MRI)", "Interna i Profilaktyka"],
-                features: ["Dyżur 24/7", "Szpital / OIOM", "Parking pod kliniką"],
-                description: "Największy całodobowy szpital weterynaryjny w Krakowie. Oferuje całodobową opiekę intensywnej terapii, specjalistyczne konsultacje kardiologiczne, onkologiczne oraz rozbudowaną diagnostykę obrazową."
-            },
-            {
-                id: 105,
-                name: "Przychodnia Weterynaryjna Therios",
-                doctor: "lek. wet. Maja Ingarden & dr n. wet. Jacek Ingarden",
-                city: "Myślenice",
-                region: "Małopolska",
-                address: "Myślenice k. Krakowa, ul. Zdrojowa 12",
-                phone: "+48 12 272 18 56",
-                hours: "Pn–Pt: 8:00–20:00, Sob: 9:00–14:00",
-                is24h: false,
-                isCommunity: false,
-                specialties: ["Dermatologia", "Interna i Profilaktyka", "Diagnostyka (RTG/USG/MRI)"],
-                features: ["Przyjazny lękliwym psom (Fear Free)", "Parking pod kliniką"],
-                description: "Ogólnopolski ośrodek referencyjny z zakresu dermatologii, alergologii, endokrynologii i rozrodu psów. Słynie z niezwykle dokładnej diagnostyki trudnych przypadków skórnych i hormonalnych."
-            },
-            {
-                id: 106,
-                name: "Klinika Weterynaryjna Niedzielscy",
-                doctor: "dr n. wet. Krzysztof Niedzielski & zespół",
-                city: "Wrocław",
-                region: "Dolny Śląsk",
-                address: "Wrocław (Psie Pole), ul. Bolesława Krzywoustego 105",
-                phone: "+48 71 325 32 54",
-                hours: "Całodobowo 24/7 – szpital i pogotowie",
-                is24h: true,
-                isCommunity: false,
-                specialties: ["Całodobowe 24/7 / Pogotowie", "Chirurgia i Ortopedia", "Kardiologia", "Diagnostyka (RTG/USG/MRI)"],
-                features: ["Dyżur 24/7", "Szpital / OIOM", "Parking pod kliniką"],
-                description: "Nowoczesna wrocławska klinika 24/7 z własną pracownią tomografii komputerowej, oddziałem szpitalnym, chirurgią ortopedyczną oraz specjalistyczną opieką kardiologiczną."
-            },
-            {
-                id: 107,
-                name: "SKVet Klinika Weterynaryjna",
-                doctor: "Zespół lekarzy w podejściu bezstresowym (Fear Free)",
-                city: "Wrocław",
-                region: "Dolny Śląsk",
-                address: "Wrocław (Kępa Mieszczańska), ul. Księcia Witolda 49",
-                phone: "+48 71 757 52 90",
-                hours: "Pn–Pt: 8:00–21:00, Sob–Nd: 9:00–17:00",
-                is24h: false,
-                isCommunity: false,
-                specialties: ["Behawiorystyka / Fear Free", "Stomatologia", "Dermatologia", "Diagnostyka (RTG/USG/MRI)"],
-                features: ["Przyjazny lękliwym psom (Fear Free)", "Parking pod kliniką"],
-                description: "Klinika zaprojektowana z myślą o maksymalnym komforcie psychicznym psów i kotów. Brak pośpiechu, smaczki na każdym kroku, nowoczesna stomatologia z RTG stomatologicznym oraz konsultacje behawioralne."
-            },
-            {
-                id: 108,
-                name: "Klinika Weterynaryjna dr n. wet. Grzegorza Wąsiatycza",
-                doctor: "dr n. wet. Grzegorz Wąsiatycz & zespół specjalistów",
-                city: "Poznań",
-                region: "Wielkopolska",
-                address: "Poznań (Winogrady), ul. Księcia Mieszka I 18",
-                phone: "+48 61 820 05 05",
-                hours: "Całodobowo 24/7 – szpital i pogotowie weterynaryjne",
-                is24h: true,
-                isCommunity: false,
-                specialties: ["Całodobowe 24/7 / Pogotowie", "Chirurgia i Ortopedia", "Okulistyka", "Kardiologia", "Diagnostyka (RTG/USG/MRI)"],
-                features: ["Dyżur 24/7", "Szpital / OIOM", "Parking pod kliniką"],
-                description: "Legendarna poznańska klinika całodobowa z wieloletnią tradycją, oferująca szpital dla zwierząt, zaawansowaną chirurgię, okulistykę, kardiologię oraz pełną diagnostykę laboratoryjną."
-            },
-            {
-                id: 109,
-                name: "Trójmiejska Klinika Weterynaryjna",
-                doctor: "Zespół lekarzy dyżurnych i specjalistów chirurgii",
-                city: "Gdańsk",
-                region: "Pomorze",
-                address: "Gdańsk (Śródmieście), ul. Łąkowa 35/38",
-                phone: "+48 58 301 39 09",
-                hours: "Całodobowo 24/7 – pogotowie weterynaryjne",
-                is24h: true,
-                isCommunity: false,
-                specialties: ["Całodobowe 24/7 / Pogotowie", "Chirurgia i Ortopedia", "Interna i Profilaktyka", "Diagnostyka (RTG/USG/MRI)"],
-                features: ["Dyżur 24/7", "Szpital / OIOM", "Parking pod kliniką"],
-                description: "Kluczowy punkt ratunkowy dla opiekunów psów w Gdańsku i całym Trójmieście – również dla turystów wypoczywających nad Bałtykiem. Całodobowy dyżur chirurgiczny, RTG, USG i szpital."
-            },
-            {
-                id: 110,
-                name: "Klinika Weterynaryjna Redłowo",
-                doctor: "Zespół specjalistów dermatologii, dietetyki i chirurgii",
-                city: "Gdynia",
-                region: "Pomorze",
-                address: "Gdynia (Redłowo), ul. Powstania Styczniowego 22",
-                phone: "+48 58 622 25 24",
-                hours: "Pn–Pt: 8:00–21:00, Sob: 9:00–15:00",
-                is24h: false,
-                isCommunity: false,
-                specialties: ["Dermatologia", "Chirurgia i Ortopedia", "Interna i Profilaktyka", "Diagnostyka (RTG/USG/MRI)"],
-                features: ["Przyjazny lękliwym psom (Fear Free)", "Parking pod kliniką"],
-                description: "Ceniona gdyńska klinika położona blisko nadmorskich terenów spacerowych i Klifu Orłowskiego. Bardzo empatyczne podejście do pacjentów, świetna diagnostyka USG oraz dietetyka kliniczna."
-            },
-            {
-                id: 111,
-                name: "Klinika Weterynaryjna Braci Mniejszych",
-                doctor: "Zespół lekarzy dyżurnych 24/7 i chirurgów",
-                city: "Łódź",
-                region: "Łódzkie",
-                address: "Łódź (Polesie), ul. Marcina Kasprzaka 62",
-                phone: "+48 42 651 39 11",
-                hours: "Całodobowo 24/7 – szpital i ostry dyżur",
-                is24h: true,
-                isCommunity: false,
-                specialties: ["Całodobowe 24/7 / Pogotowie", "Chirurgia i Ortopedia", "Stomatologia", "Interna i Profilaktyka"],
-                features: ["Dyżur 24/7", "Szpital / OIOM", "Parking pod kliniką"],
-                description: "Sprawdzona łódzka klinika całodobowa oferująca natychmiastową pomoc w nagłych wypadkach, hospitalizację, zabiegi chirurgiczne oraz kompleksową profilaktykę i stomatologię."
-            },
-            {
-                id: 112,
-                name: "Klinika Weterynaryjna Rex",
-                doctor: "Zespół specjalistów okulistyki, kardiologii i ortopedii",
-                city: "Szczecin",
-                region: "Zachodniopomorskie",
-                address: "Szczecin, ul. Stanisława Żółkiewskiego 14",
-                phone: "+48 91 484 22 44",
-                hours: "Całodobowo 24/7 – ostry dyżur weterynaryjny",
-                is24h: true,
-                isCommunity: false,
-                specialties: ["Całodobowe 24/7 / Pogotowie", "Okulistyka", "Kardiologia", "Chirurgia i Ortopedia"],
-                features: ["Dyżur 24/7", "Szpital / OIOM", "Parking pod kliniką"],
-                description: "Najważniejszy całodobowy ośrodek weterynaryjny w Szczecinie i regionie zachodniopomorskim. Pełne zaplecze diagnostyczne, szpitalne i chirurgiczne przez 365 dni w roku."
-            },
-            {
-                id: 113,
-                name: "Przychodnia Weterynaryjna Cztery Łapy",
-                doctor: "lek. wet. Piotr Nowakowski & zespół",
-                city: "Białystok",
-                region: "Podlasie",
-                address: "Białystok, ul. Wesoła 18",
-                phone: "+48 85 742 15 80",
-                hours: "Pn–Pt: 8:00–20:00, Sob: 9:00–14:00",
-                is24h: false,
-                isCommunity: false,
-                specialties: ["Interna i Profilaktyka", "Diagnostyka (RTG/USG/MRI)", "Chirurgia i Ortopedia"],
-                features: ["Przyjazny lękliwym psom (Fear Free)", "Parking pod kliniką"],
-                description: "Przyjazna przychodnia w Białymstoku ceniona za indywidualne podejście do każdego pacjenta, cierpliwość wobec psów po przejściach oraz dokładną diagnostykę USG i laboratoryjną."
-            },
-            {
-                id: 114,
-                name: "Przychodnia Weterynaryjna Amivet",
-                doctor: "Zespół lekarzy w nurcie Fear Free (Tychy / Katowice)",
-                city: "Tychy",
-                region: "Śląsk",
-                address: "Tychy, ul. Edukacji 48",
-                phone: "+48 32 227 55 12",
-                hours: "Pn–Pt: 8:00–20:00, Sob: 9:00–14:00",
-                is24h: false,
-                isCommunity: false,
-                specialties: ["Interna i Profilaktyka", "Chirurgia i Ortopedia", "Stomatologia", "Behawiorystyka / Fear Free"],
-                features: ["Przyjazny lękliwym psom (Fear Free)", "Parking pod kliniką"],
-                description: "Nowoczesna przychodnia w Tychach słynąca z niezwykle ciepłego, bezstresowego podejścia do psów lękliwych. Specjalizuje się w internie, profilaktyce, stomatologii oraz chirurgii tkanek miękkich."
-            }
-        ];
+        const initialVets = [];
 
         // =========================================================================
         // 2. STAN APLIKACJI (LocalStorage + Filtry)
         // =========================================================================
         let places = JSON.parse(localStorage.getItem('lapa_places_v1')) || initialPlaces;
-        let vets = JSON.parse(localStorage.getItem('lapa_vets_v1')) || initialVets;
+        let vets = JSON.parse(localStorage.getItem('lapa_vets_v2')) || initialVets;
         let favorites = JSON.parse(localStorage.getItem('lapa_favorites_v1')) || [1, 2];
-        let vetFavorites = JSON.parse(localStorage.getItem('lapa_vet_favorites_v1')) || [101]; // Domyślnie 1 awaryjny kontakt 24/7
+        let vetFavorites = JSON.parse(localStorage.getItem('lapa_vet_favorites_v2')) || [];
         
         let state = {
             activeMode: 'places', // 'places' | 'vets'
@@ -1372,13 +1119,13 @@
         }
 
         function saveVetsToStorage() {
-            localStorage.setItem('lapa_vets_v1', JSON.stringify(vets));
+            localStorage.setItem('lapa_vets_v2', JSON.stringify(vets));
             document.getElementById('vets-badge-count').textContent = vets.length;
         }
 
         function saveFavoritesToStorage() {
             localStorage.setItem('lapa_favorites_v1', JSON.stringify(favorites));
-            localStorage.setItem('lapa_vet_favorites_v1', JSON.stringify(vetFavorites));
+            localStorage.setItem('lapa_vet_favorites_v2', JSON.stringify(vetFavorites));
             updateFavoritesBadge();
             renderPlanDrawer();
         }
@@ -1624,8 +1371,13 @@
 
             if (filtered.length === 0) {
                 grid.innerHTML = '';
-                document.getElementById('empty-title').textContent = "Nie znaleźliśmy takiego gabinetu";
-                document.getElementById('empty-desc').textContent = "Zmień filtry wyszukiwania albo poleć znanego Ci lekarza weterynarii, dodając go do naszej bazy!";
+                if (vets.length === 0) {
+                    document.getElementById('empty-title').textContent = "Baza weterynarzy jest jeszcze pusta";
+                    document.getElementById('empty-desc').textContent = "Dodaj swojego sprawdzonego lekarza weterynarii lub klinikę, aby stworzyć własną listę kontaktów!";
+                } else {
+                    document.getElementById('empty-title').textContent = "Nie znaleźliśmy takiego gabinetu";
+                    document.getElementById('empty-desc').textContent = "Zmień filtry wyszukiwania albo poleć znanego Ci lekarza weterynarii, dodając go do naszej bazy!";
+                }
                 const addBtn = document.getElementById('empty-add-btn');
                 addBtn.textContent = "+ Dodaj znanego weterynarza";
                 addBtn.onclick = openAddVetModal;

@@ -1,0 +1,2392 @@
+<!DOCTYPE html>
+<html lang="pl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Łapą w Łapę – Przewodnik po miejscach przyjaznych psom w Polsce</title>
+    
+    <!-- Google Fonts: Fraunces (ciepły, redakcyjny szeryf) + Plus Jakarta Sans (nowoczesny, czytelny) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Konfiguracja Tailwind z autorską paletą kolorów dla miłośników psów -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Fraunces"', 'serif'],
+                    },
+                    colors: {
+                        cream: {
+                            50: '#FDFBF7',
+                            100: '#F7F2E9',
+                            200: '#EFE5D5',
+                            300: '#E2D1B8',
+                        },
+                        terracotta: {
+                            50: '#FDF4F1',
+                            100: '#FAE5DE',
+                            500: '#D96B43',
+                            600: '#C2552E',
+                            700: '#9E4120',
+                        },
+                        sage: {
+                            50: '#F3F6F3',
+                            100: '#E2EAE2',
+                            500: '#5C7C62',
+                            600: '#48634D',
+                            700: '#374D3B',
+                        },
+                        bark: {
+                            800: '#3A2E28',
+                            900: '#261D19',
+                        },
+                        mustard: {
+                            400: '#F2B84B',
+                            500: '#E5A32E',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 30px -10px rgba(38, 29, 25, 0.08)',
+                        'card': '0 4px 20px -2px rgba(58, 46, 40, 0.06)',
+                        'card-hover': '0 20px 35px -10px rgba(217, 107, 67, 0.16)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Niestandardowe style dla scrollbara i subtelnych animacji */
+        body {
+            background-color: #FDFBF7;
+            color: #261D19;
+            overflow-x: hidden;
+        }
+        
+        .paw-pattern {
+            background-image: radial-gradient(#E2D1B8 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        /* Ukrycie scrollbara dla poziomych filtrów na mobile */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-6px) rotate(2deg); }
+        }
+        .animate-float {
+            animation: floatSlow 5s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-terracotta-500 selection:text-white">
+
+    <!-- POWIADOMIENIE TOAST (zamiast alert) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- NAWIGACJA -->
+    <header class="sticky top-0 z-40 bg-cream-50/90 backdrop-blur-md border-b border-cream-200 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+            <!-- Logo -->
+            <a href="#" class="flex items-center gap-3 group focus:outline-none">
+                <div class="w-11 h-11 rounded-2xl bg-terracotta-500 text-white flex items-center justify-center shadow-md group-hover:scale-105 group-hover:rotate-3 transition-transform">
+                    <i data-lucide="paw-print" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <span class="font-serif font-extrabold text-xl sm:text-2xl tracking-tight text-bark-900 block leading-none">
+                        Łapą w Łapę
+                    </span>
+                    <span class="text-xs font-medium text-sage-600 tracking-wide">Psi Przewodnik po Polsce</span>
+                </div>
+            </a>
+
+            <!-- Linki nawigacyjne (Desktop) -->
+            <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-bark-800">
+                <button onclick="switchMode('places', true)" id="nav-places-btn" class="text-terracotta-600 font-bold transition-colors flex items-center gap-1.5">
+                    <i data-lucide="compass" class="w-4 h-4"></i>
+                    <span>Psiolubne Miejsca</span>
+                </button>
+                <button onclick="switchMode('vets', true)" id="nav-vets-btn" class="hover:text-terracotta-600 transition-colors flex items-center gap-1.5">
+                    <i data-lucide="stethoscope" class="w-4 h-4 text-sage-600"></i>
+                    <span>Gabinety Weterynaryjne</span>
+                </button>
+                <a href="#poradnik" class="hover:text-terracotta-600 transition-colors">Psia Etykieta</a>
+                <button onclick="handleHeaderAddClick()" id="nav-add-btn" class="hover:text-terracotta-600 transition-colors flex items-center gap-1.5">
+                    <i data-lucide="plus-circle" class="w-4 h-4 text-terracotta-500"></i>
+                    <span id="nav-add-label">Zgłoś miejsce</span>
+                </button>
+            </nav>
+
+            <!-- Przyciski akcji po prawej -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button onclick="handleHeaderAddClick()" class="md:hidden p-2.5 rounded-xl bg-cream-100 text-bark-800 hover:bg-cream-200 transition-colors" title="Dodaj miejsce lub weterynarza">
+                    <i data-lucide="plus" class="w-5 h-5"></i>
+                </button>
+
+                <button onclick="togglePlanDrawer()" class="relative flex items-center gap-2 bg-bark-900 hover:bg-terracotta-600 text-cream-50 px-4 py-2.5 rounded-2xl text-sm font-semibold transition-all shadow-sm active:scale-95">
+                    <i data-lucide="heart" class="w-4 h-4 fill-terracotta-500 text-terracotta-500"></i>
+                    <span class="hidden sm:inline">Mój Psi Plan</span>
+                    <span id="favorites-count" class="bg-mustard-400 text-bark-900 text-xs font-extrabold px-2 py-0.5 rounded-full min-w-[22px] text-center">
+                        0
+                    </span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- SEKCJA HERO -->
+    <section class="relative pt-10 pb-16 sm:pt-16 sm:pb-24 paw-pattern overflow-hidden border-b border-cream-200">
+        <!-- Dekoracyjne bloby w tle -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-terracotta-100/60 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-sage-100/80 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+                
+                <!-- Lewa kolumna: Tekst + Wyszukiwarka -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sage-100 text-sage-700 text-xs sm:text-sm font-bold mb-6 border border-sage-500/20">
+                        <span class="w-2 h-2 rounded-full bg-sage-600 animate-pulse"></span>
+                        Sprawdzone przez psiarzy z całej Polski • 2026
+                    </div>
+
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-extrabold text-bark-900 tracking-tight leading-[1.12] mb-5">
+                        Odkrywaj Polskę <br class="hidden sm:inline">
+                        <span class="text-terracotta-500 italic">łapa w łapę</span> ze swoim psem.
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-bark-800/80 max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+                        Koniec z pytaniem „czy można z psem?”. Zebraliśmy najpiękniejsze psie plaże nad Bałtykiem, szlaki górskie otwarte dla czworonogów, kawiarnie z psim menu i ogrodzone glampingi.
+                    </p>
+
+                    <!-- Pasek wyszukiwania -->
+                    <div class="bg-white p-2.5 sm:p-3 rounded-3xl shadow-soft border border-cream-200 max-w-2xl mx-auto lg:mx-0">
+                        <!-- Przełącznik trybu w wyszukiwarce -->
+                        <div class="flex items-center gap-1.5 pb-2.5 mb-2.5 border-b border-cream-200/80 px-1">
+                            <button onclick="switchMode('places', false)" id="hero-tab-places" class="flex-1 sm:flex-initial px-4 py-1.5 rounded-xl text-xs font-bold bg-bark-900 text-white transition-all flex items-center justify-center gap-1.5">
+                                <span>🐾 Psiolubne Miejsca</span>
+                            </button>
+                            <button onclick="switchMode('vets', false)" id="hero-tab-vets" class="flex-1 sm:flex-initial px-4 py-1.5 rounded-xl text-xs font-bold bg-cream-100 text-bark-800 hover:bg-cream-200 transition-all flex items-center justify-center gap-1.5">
+                                <i data-lucide="stethoscope" class="w-3.5 h-3.5 text-sage-600"></i>
+                                <span>Gabinety Weterynaryjne</span>
+                            </button>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row gap-2">
+                            <div class="relative flex-1">
+                                <i data-lucide="search" class="w-5 h-5 text-bark-800/40 absolute left-4 top-1/2 -translate-y-1/2"></i>
+                                <input 
+                                    type="text" 
+                                    id="search-input" 
+                                    placeholder="Szukaj miasta, plaży, szlaku lub kawiarni..." 
+                                    class="w-full pl-11 pr-4 py-3.5 rounded-2xl bg-cream-50/70 focus:bg-white text-bark-900 placeholder-bark-800/40 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-terracotta-500 transition-all"
+                                >
+                            </div>
+                            <div class="relative sm:w-48">
+                                <i data-lucide="map-pin" class="w-4 h-4 text-terracotta-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                                <select 
+                                    id="region-select" 
+                                    class="w-full pl-9 pr-8 py-3.5 rounded-2xl bg-cream-50/70 focus:bg-white text-bark-900 text-sm font-semibold appearance-none focus:outline-none focus:ring-2 focus:ring-terracotta-500 cursor-pointer"
+                                >
+                                    <option value="all">Cała Polska</option>
+                                    <option value="Pomorze">Pomorze & Trójmiasto</option>
+                                    <option value="Dolny Śląsk">Dolny Śląsk & Wrocław</option>
+                                    <option value="Mazowsze">Mazowsze & Warszawa</option>
+                                    <option value="Małopolska">Małopolska & Kraków</option>
+                                    <option value="Śląsk">Śląsk & Tychy / Katowice</option>
+                                    <option value="Wielkopolska">Wielkopolska & Poznań</option>
+                                    <option value="Łódzkie">Łódzkie & Łódź</option>
+                                    <option value="Zachodniopomorskie">Zachodniopomorskie</option>
+                                    <option value="Podlasie">Podlasie & Białystok</option>
+                                    <option value="Podkarpacie">Bieszczady</option>
+                                    <option value="Mazury">Warmia i Mazury</option>
+                                </select>
+                                <i data-lucide="chevron-down" class="w-4 h-4 text-bark-800/50 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                            </div>
+                            <button onclick="scrollToExplore()" class="bg-terracotta-500 hover:bg-terracotta-600 text-white font-bold px-6 py-3.5 rounded-2xl transition-all shadow-md hover:shadow-lg active:scale-95 flex items-center justify-center gap-2">
+                                <span>Szukaj</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Szybkie statystyki zaufania -->
+                    <div class="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-xs sm:text-sm font-semibold text-bark-800/75">
+                        <div class="flex items-center gap-2">
+                            <span class="w-7 h-7 rounded-full bg-terracotta-100 text-terracotta-600 flex items-center justify-center font-bold">15+</span>
+                            <span>Zweryfikowanych miejscówek</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-7 h-7 rounded-full bg-sage-100 text-sage-600 flex items-center justify-center font-bold">14+</span>
+                            <span>Klinik i gabinetów wet. (24/7)</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-7 h-7 rounded-full bg-mustard-400/30 text-bark-900 flex items-center justify-center">
+                                <i data-lucide="bone" class="w-4 h-4"></i>
+                            </span>
+                            <span>Tworzone przez społeczność</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GŁÓWNA SEKCJA KATALOGU MIEJSC I WETERYNARZY -->
+    <main id="odkrywaj" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        
+        <!-- GŁÓWNY PRZEŁĄCZNIK ZAKŁADEK (MIEJSCA vs WETERYNARZE) -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-cream-100/90 p-2.5 rounded-3xl border border-cream-200 mb-10">
+            <div class="grid grid-cols-2 sm:flex items-center gap-2 w-full sm:w-auto">
+                <button onclick="switchMode('places', false)" id="main-tab-places" class="px-5 py-3.5 rounded-2xl text-sm font-bold transition-all bg-bark-900 text-white shadow-md flex items-center justify-center gap-2.5">
+                    <i data-lucide="paw-print" class="w-4 h-4 text-mustard-400"></i>
+                    <span>Psiolubne Miejsca</span>
+                    <span id="places-badge-count" class="text-xs px-2 py-0.5 rounded-full bg-white/15 text-cream-50">15</span>
+                </button>
+                <button onclick="switchMode('vets', false)" id="main-tab-vets" class="px-5 py-3.5 rounded-2xl text-sm font-bold transition-all bg-transparent text-bark-800 hover:bg-white/70 flex items-center justify-center gap-2.5">
+                    <i data-lucide="stethoscope" class="w-4 h-4 text-sage-600"></i>
+                    <span>Gabinety Weterynaryjne</span>
+                    <span id="vets-badge-count" class="text-xs px-2 py-0.5 rounded-full bg-sage-600/15 text-sage-700">14</span>
+                </button>
+            </div>
+
+            <div class="flex items-center justify-end gap-2 px-1">
+                <button onclick="openAddVetModal()" class="w-full sm:w-auto px-4 py-3 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white text-xs sm:text-sm font-bold transition-all shadow-xs flex items-center justify-center gap-2">
+                    <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                    <span>Dodaj znanego weterynarza</span>
+                </button>
+                <button onclick="openAddModal()" class="hidden lg:flex px-4 py-3 rounded-2xl bg-white hover:bg-terracotta-50 text-terracotta-600 border border-terracotta-500/30 text-xs sm:text-sm font-bold transition-all items-center gap-2">
+                    <i data-lucide="map-pin-plus" class="w-4 h-4"></i>
+                    <span>Zgłoś miejsce</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Nagłówek sekcji i licznik wyników -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div>
+                <span id="section-eyebrow" class="text-terracotta-600 font-bold text-xs uppercase tracking-wider">Katalog miejscówek</span>
+                <h2 id="section-heading" class="font-serif text-3xl sm:text-4xl font-bold text-bark-900 mt-1">
+                    Gdzie zabierzesz dziś swojego pupila?
+                </h2>
+            </div>
+            <div class="flex items-center gap-3">
+                <span id="results-counter" class="text-sm font-semibold text-bark-800/70 bg-cream-100 px-4 py-2 rounded-xl border border-cream-200">
+                    Pokazuję 15 miejsc
+                </span>
+                <button id="reset-filters-btn" onclick="resetAllFilters()" class="hidden text-sm font-bold text-terracotta-600 hover:text-terracotta-700 underline underline-offset-4">
+                    Wyczyść filtry
+                </button>
+            </div>
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- FILTRY DLA TRYBU 1: PSIOLUBNE MIEJSCA                             -->
+        <!-- ================================================================= -->
+        <div id="places-filters-wrapper">
+            <!-- PASEK KATEGORII (Pills) -->
+            <div class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-3 mb-5" id="category-filters">
+                <button data-category="all" class="cat-btn active shrink-0 flex items-center gap-2 px-5 py-2.5 rounded-2xl text-sm font-bold transition-all bg-bark-900 text-white shadow-sm">
+                    <span>🐾 Wszystkie</span>
+                </button>
+                <button data-category="Kawiarnie & Gastro" class="cat-btn shrink-0 flex items-center gap-2 px-5 py-2.5 rounded-2xl text-sm font-semibold transition-all bg-white text-bark-800 border border-cream-200 hover:border-terracotta-500">
+                    <i data-lucide="coffee" class="w-4 h-4 text-terracotta-500"></i>
+                    <span>Kawiarnie & Gastro</span>
+                </button>
+                <button data-category="Plaże & Jeziora" class="cat-btn shrink-0 flex items-center gap-2 px-5 py-2.5 rounded-2xl text-sm font-semibold transition-all bg-white text-bark-800 border border-cream-200 hover:border-terracotta-500">
+                    <i data-lucide="waves" class="w-4 h-4 text-sky-600"></i>
+                    <span>Plaże & Jeziora</span>
+                </button>
+                <button data-category="Góry & Szlaki" class="cat-btn shrink-0 flex items-center gap-2 px-5 py-2.5 rounded-2xl text-sm font-semibold transition-all bg-white text-bark-800 border border-cream-200 hover:border-terracotta-500">
+                    <i data-lucide="mountain" class="w-4 h-4 text-sage-600"></i>
+                    <span>Góry & Szlaki</span>
+                </button>
+                <button data-category="Noclegi & Glamping" class="cat-btn shrink-0 flex items-center gap-2 px-5 py-2.5 rounded-2xl text-sm font-semibold transition-all bg-white text-bark-800 border border-cream-200 hover:border-terracotta-500">
+                    <i data-lucide="tent" class="w-4 h-4 text-amber-600"></i>
+                    <span>Noclegi & Glamping</span>
+                </button>
+                <button data-category="Parki & Wybiegi" class="cat-btn shrink-0 flex items-center gap-2 px-5 py-2.5 rounded-2xl text-sm font-semibold transition-all bg-white text-bark-800 border border-cream-200 hover:border-terracotta-500">
+                    <i data-lucide="trees" class="w-4 h-4 text-emerald-600"></i>
+                    <span>Parki & Wybiegi</span>
+                </button>
+            </div>
+
+            <!-- FILTRY PSICH UDOGODNIEŃ -->
+            <div class="bg-cream-100/80 border border-cream-200 rounded-2xl p-3.5 sm:p-4 mb-10 flex flex-wrap items-center gap-2.5">
+                <span class="text-xs font-bold uppercase tracking-wider text-bark-800/60 mr-1 flex items-center gap-1.5">
+                    <i data-lucide="sparkles" class="w-4 h-4 text-terracotta-500"></i>
+                    Udogodnienia:
+                </span>
+                <button data-amenity="Woda i smaczki" class="amenity-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white text-bark-800 border border-cream-200 hover:border-sage-500 transition-all flex items-center gap-1.5">
+                    <span>🥣 Woda i smaczki</span>
+                </button>
+                <button data-amenity="Bez smyczy / Ogrodzone" class="amenity-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white text-bark-800 border border-cream-200 hover:border-sage-500 transition-all flex items-center gap-1.5">
+                    <span>🐕 Bez smyczy / Ogrodzone</span>
+                </button>
+                <button data-amenity="Darmowy wstęp dla psa" class="amenity-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white text-bark-800 border border-cream-200 hover:border-sage-500 transition-all flex items-center gap-1.5">
+                    <span>🎟️ Darmowy wstęp dla psa</span>
+                </button>
+                <button data-amenity="Psie menu" class="amenity-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white text-bark-800 border border-cream-200 hover:border-sage-500 transition-all flex items-center gap-1.5">
+                    <span>🦴 Psie menu / Puppuccino</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- FILTRY DLA TRYBU 2: GABINETY WETERYNARYJNE                        -->
+        <!-- ================================================================= -->
+        <div id="vets-filters-wrapper" class="hidden">
+            <!-- PASEK SPECJALIZACJI (Pills) -->
+            <div class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pb-3 mb-5" id="vet-spec-filters">
+                <button data-spec="all" class="vet-spec-btn active shrink-0 flex items-center gap-2 px-5 py-2.5 rounded-2xl text-sm font-bold transition-all bg-sage-600 text-white shadow-sm">
+                    <span>🩺 Wszystkie specjalizacje</span>
+                </button>
+                <button data-spec="Całodobowe 24/7 / Pogotowie" class="vet-spec-btn shrink-0 flex items-center gap-2 px-5 py-2.5 rounded-2xl text-sm font-semibold transition-all bg-white text-bark-800 border border-cream-200 hover:border-terracotta-500">
+                    <span class="w-2 h-2 rounded-full bg-terracotta-500 animate-pulse"></span>
+                    <span>Całodobowe 24/7 / Pogotowie</span>
+                </button>
+                <button data-spec="Chirurgia i Ortopedia" class="vet-spec-btn shrink-0 flex items-center gap-2 px-5 py-2.5 rounded-2xl text-sm font-semibold transition-all bg-white text-bark-800 border border-cream-200 hover:border-sage-500">
+                    <span>🦴 Chirurgia i Ortopedia</span>
+                </button>
+                <button data-spec="Kardiologia" class="vet-spec-btn shrink-0 flex items-center gap-2 px-5 py-2.5 rounded-2xl text-sm font-semibold transition-all bg-white text-bark-800 border border-cream-200 hover:border-sage-500">
+                    <span>❤️ Kardiologia</span>
+                </button>
+                <button data-spec="Dermatologia" class="vet-spec-btn shrink-0 flex items-center gap-2 px-5 py-2.5 rounded-2xl text-sm font-semibold transition-all bg-white text-bark-800 border border-cream-200 hover:border-sage-500">
+                    <span>✨ Dermatologia</span>
+                </button>
+                <button data-spec="Stomatologia" class="vet-spec-btn shrink-0 flex items-center gap-2 px-5 py-2.5 rounded-2xl text-sm font-semibold transition-all bg-white text-bark-800 border border-cream-200 hover:border-sage-500">
+                    <span>🦷 Stomatologia</span>
+                </button>
+                <button data-spec="Okulistyka" class="vet-spec-btn shrink-0 flex items-center gap-2 px-5 py-2.5 rounded-2xl text-sm font-semibold transition-all bg-white text-bark-800 border border-cream-200 hover:border-sage-500">
+                    <span>👁️ Okulistyka</span>
+                </button>
+                <button data-spec="Diagnostyka (RTG/USG/MRI)" class="vet-spec-btn shrink-0 flex items-center gap-2 px-5 py-2.5 rounded-2xl text-sm font-semibold transition-all bg-white text-bark-800 border border-cream-200 hover:border-sage-500">
+                    <span>🔬 Diagnostyka (RTG/USG/MRI)</span>
+                </button>
+                <button data-spec="Behawiorystyka / Fear Free" class="vet-spec-btn shrink-0 flex items-center gap-2 px-5 py-2.5 rounded-2xl text-sm font-semibold transition-all bg-white text-bark-800 border border-cream-200 hover:border-sage-500">
+                    <span>💚 Behawiorystyka / Fear Free</span>
+                </button>
+            </div>
+
+            <!-- SZYBKIE CHIPS-Y UDOGODNIEŃ WETERYNARYJNYCH -->
+            <div class="bg-sage-50/90 border border-sage-500/20 rounded-2xl p-3.5 sm:p-4 mb-10 flex flex-wrap items-center gap-2.5">
+                <span class="text-xs font-bold uppercase tracking-wider text-sage-700 mr-1 flex items-center gap-1.5">
+                    <i data-lucide="shield-check" class="w-4 h-4 text-sage-600"></i>
+                    Szybkie filtry:
+                </span>
+                <button data-vet-feature="Dyżur 24/7" class="vet-feature-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white text-bark-800 border border-cream-200 hover:border-terracotta-500 transition-all flex items-center gap-1.5">
+                    <span>🚨 Dyżur 24/7</span>
+                </button>
+                <button data-vet-feature="Przyjazny lękliwym psom (Fear Free)" class="vet-feature-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white text-bark-800 border border-cream-200 hover:border-sage-500 transition-all flex items-center gap-1.5">
+                    <span>🐾 Przyjazny lękliwym psom (Fear Free)</span>
+                </button>
+                <button data-vet-feature="Parking pod kliniką" class="vet-feature-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white text-bark-800 border border-cream-200 hover:border-sage-500 transition-all flex items-center gap-1.5">
+                    <span>🅿️ Parking pod kliniką</span>
+                </button>
+                <button data-vet-feature="Szpital / OIOM" class="vet-feature-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white text-bark-800 border border-cream-200 hover:border-sage-500 transition-all flex items-center gap-1.5">
+                    <span>🏥 Szpital / OIOM</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- SIATKA KART MIEJSC -->
+        <div id="places-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+            <!-- Karty generowane dynamicznie przez JS -->
+        </div>
+
+        <!-- SIATKA KART GABINETÓW WETERYNARYJNYCH -->
+        <div id="vets-grid" class="hidden grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+            <!-- Karty weterynarzy generowane dynamicznie przez JS -->
+        </div>
+
+        <!-- STAN PUSTY (brak wyników) -->
+        <div id="empty-state" class="hidden text-center py-16 px-4 bg-white rounded-3xl border border-cream-200 shadow-card max-w-lg mx-auto my-8">
+            <div class="w-16 h-16 rounded-full bg-cream-100 text-terracotta-500 flex items-center justify-center mx-auto mb-4">
+                <i data-lucide="search-x" class="w-8 h-8"></i>
+            </div>
+            <h3 id="empty-title" class="font-serif text-2xl font-bold text-bark-900 mb-2">Nie znaleźliśmy takiego miejsca</h3>
+            <p id="empty-desc" class="text-sm text-bark-800/70 mb-6">
+                Spróbuj zmienić kryteria wyszukiwania albo dodaj to miejsce do naszej bazy, jeśli znasz świetną miejscówkę!
+            </p>
+            <div class="flex flex-wrap justify-center gap-3">
+                <button onclick="resetAllFilters()" class="px-5 py-2.5 rounded-xl bg-cream-100 hover:bg-cream-200 text-bark-900 text-sm font-bold transition-colors">
+                    Wyczyść filtry
+                </button>
+                <button id="empty-add-btn" onclick="openAddModal()" class="px-5 py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-sm font-bold transition-colors">
+                    + Zgłoś nowe miejsce
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- BANER SPOŁECZNOŚCIOWY (CTA do dodania miejsca lub weterynarza) -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16">
+        <div class="bg-sage-600 rounded-[2.5rem] p-8 sm:p-12 text-white relative overflow-hidden shadow-xl">
+            <div class="absolute right-0 top-0 w-72 h-72 bg-sage-500/40 rounded-full -translate-y-1/2 translate-x-1/4 pointer-events-none"></div>
+            <div class="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8">
+                <div class="max-w-2xl text-center lg:text-left">
+                    <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-cream-50 text-xs font-bold mb-3">
+                        Współtwórz przewodnik
+                    </span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold mb-3">
+                        Znasz świetnego weterynarza lub kawiarnię, gdzie psy są traktowane po królewsku?
+                    </h2>
+                    <p class="text-sage-50/90 text-sm sm:text-base">
+                        Pomóż innym opiekunom odkrywać sprawdzone miejsca oraz zaufanych lekarzy weterynarii. Dodaj swoją rekomendację w 30 sekund!
+                    </p>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-3 shrink-0 w-full sm:w-auto">
+                    <button onclick="openAddVetModal()" class="bg-white hover:bg-cream-100 text-sage-700 font-extrabold px-6 py-4 rounded-2xl shadow-lg hover:shadow-xl transition-all active:scale-95 flex items-center justify-center gap-2 text-sm sm:text-base">
+                        <i data-lucide="stethoscope" class="w-5 h-5 text-sage-600"></i>
+                        <span>Dodaj znanego weterynarza</span>
+                    </button>
+                    <button onclick="openAddModal()" class="bg-mustard-400 hover:bg-mustard-500 text-bark-900 font-extrabold px-6 py-4 rounded-2xl shadow-lg hover:shadow-xl transition-all active:scale-95 flex items-center justify-center gap-2 text-sm sm:text-base">
+                        <i data-lucide="plus-circle" class="w-5 h-5"></i>
+                        <span>Dodaj psiolubne miejsce</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STOPKA -->
+    <footer class="bg-bark-900 text-cream-200 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-terracotta-500 text-white flex items-center justify-center">
+                    <i data-lucide="paw-print" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <span class="font-serif font-bold text-lg text-white block">Łapą w Łapę</span>
+                    <span class="text-xs text-cream-300/70">Przewodnik po miejscach przyjaznych psom w Polsce</span>
+                </div>
+            </div>
+            <p class="text-xs text-cream-300/70 text-center md:text-right">
+                Stworzone z miłości do psów i wspólnych podróży 🐾 • Pamiętaj o sprzątaniu po swoim pupilu!
+            </p>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 1: SZCZEGÓŁY MIEJSCA PRZYJAZNEGO PSOM                           -->
+    <!-- ===================================================================== -->
+    <div id="place-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-bark-900/60 backdrop-blur-sm transition-opacity">
+        <div class="bg-cream-50 w-full max-w-2xl rounded-[2rem] shadow-2xl border border-cream-200 overflow-hidden max-h-[90vh] flex flex-col">
+            <div class="relative h-60 sm:h-72 bg-cream-200 shrink-0">
+                <img id="modal-img" src="" alt="" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-bark-900/80 via-bark-900/25 to-transparent"></div>
+                <button onclick="closePlaceModal()" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-bark-900 flex items-center justify-center shadow-md transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+                <div class="absolute bottom-5 left-6 right-6 text-white">
+                    <div class="flex flex-wrap items-center gap-2 mb-2">
+                        <span id="modal-category" class="px-3 py-1 rounded-full bg-terracotta-500 text-white text-xs font-bold"></span>
+                        <span id="modal-region" class="px-3 py-1 rounded-full bg-white/20 backdrop-blur-xs text-white text-xs font-semibold"></span>
+                        <span id="modal-rating" class="px-3 py-1 rounded-full bg-bark-900/60 text-mustard-400 text-xs font-bold"></span>
+                    </div>
+                    <h3 id="modal-title" class="font-serif text-2xl sm:text-3xl font-bold leading-tight"></h3>
+                </div>
+            </div>
+
+            <div class="p-6 sm:p-8 overflow-y-auto space-y-5">
+                <div class="bg-white p-4 rounded-2xl border border-cream-200 flex items-start gap-3">
+                    <i data-lucide="map-pin" class="w-5 h-5 text-terracotta-500 shrink-0 mt-0.5"></i>
+                    <div>
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-bark-800/50">Lokalizacja</p>
+                        <p id="modal-address" class="text-sm font-semibold text-bark-900 mt-0.5"></p>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-serif text-lg font-bold text-bark-900 mb-1.5">O miejscu</h4>
+                    <p id="modal-description" class="text-sm sm:text-base text-bark-800/85 leading-relaxed"></p>
+                </div>
+
+                <div class="bg-terracotta-50 border border-terracotta-500/20 p-4 rounded-2xl">
+                    <p class="text-xs font-extrabold uppercase tracking-wider text-terracotta-700 mb-1 flex items-center gap-1.5">
+                        <i data-lucide="info" class="w-4 h-4"></i>
+                        <span>Zasady dla psów</span>
+                    </p>
+                    <p id="modal-rules" class="text-sm text-bark-900/85 leading-relaxed"></p>
+                </div>
+
+                <div class="bg-sage-50 border border-sage-500/20 p-4 rounded-2xl">
+                    <p class="text-xs font-extrabold uppercase tracking-wider text-sage-700 mb-1 flex items-center gap-1.5">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i>
+                        <span>Wskazówka od psiarzy</span>
+                    </p>
+                    <p id="modal-tip" class="text-sm text-bark-900/85 leading-relaxed"></p>
+                </div>
+
+                <div>
+                    <p class="text-xs font-bold uppercase tracking-wider text-bark-800/50 mb-2">Udogodnienia</p>
+                    <div id="modal-amenities" class="flex flex-wrap gap-2"></div>
+                </div>
+            </div>
+
+            <div class="p-4 sm:px-8 sm:py-5 bg-white border-t border-cream-200 flex items-center justify-end gap-3 shrink-0">
+                <button onclick="closePlaceModal()" class="px-5 py-3 rounded-xl bg-cream-100 hover:bg-cream-200 text-bark-900 text-sm font-bold transition-colors">
+                    Zamknij
+                </button>
+                <button id="modal-fav-btn" class="flex-1 sm:flex-initial px-6 py-3 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-sm font-bold transition-all shadow-md flex items-center justify-center gap-2"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 2: ZGŁOŚ NOWE PSIOLUBNE MIEJSCE                                 -->
+    <!-- ===================================================================== -->
+    <div id="add-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-bark-900/60 backdrop-blur-sm">
+        <div class="bg-cream-50 w-full max-w-xl rounded-[2rem] shadow-2xl border border-cream-200 overflow-hidden max-h-[92vh] flex flex-col">
+            <div class="px-6 py-5 bg-white border-b border-cream-200 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-terracotta-100 text-terracotta-600 flex items-center justify-center">
+                        <i data-lucide="map-pin-plus" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-serif text-xl font-bold text-bark-900">Zgłoś psiolubne miejsce</h3>
+                        <p class="text-[11px] text-bark-800/60">Podziel się sprawdzoną miejscówką z innymi opiekunami</p>
+                    </div>
+                </div>
+                <button onclick="closeAddModal()" class="w-9 h-9 rounded-full hover:bg-cream-100 flex items-center justify-center text-bark-800">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form id="add-place-form" class="p-6 overflow-y-auto space-y-4">
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-bark-800/70 mb-1.5">Nazwa miejsca *</label>
+                    <input type="text" id="new-name" required placeholder="np. Kawiarnia Pod Łapą lub Plaża w Dębkach" class="w-full px-4 py-3 rounded-xl bg-white border border-cream-200 text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-500">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-bark-800/70 mb-1.5">Kategoria *</label>
+                        <select id="new-category" class="w-full px-4 py-3 rounded-xl bg-white border border-cream-200 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-terracotta-500">
+                            <option value="Kawiarnie & Gastro">Kawiarnie & Gastro</option>
+                            <option value="Plaże & Jeziora">Plaże & Jeziora</option>
+                            <option value="Góry & Szlaki">Góry & Szlaki</option>
+                            <option value="Noclegi & Glamping">Noclegi & Glamping</option>
+                            <option value="Parki & Wybiegi">Parki & Wybiegi</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-bark-800/70 mb-1.5">Region *</label>
+                        <select id="new-region" class="w-full px-4 py-3 rounded-xl bg-white border border-cream-200 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-terracotta-500">
+                            <option value="Mazowsze">Mazowsze & Warszawa</option>
+                            <option value="Pomorze">Pomorze & Trójmiasto</option>
+                            <option value="Dolny Śląsk">Dolny Śląsk & Wrocław</option>
+                            <option value="Małopolska">Małopolska & Kraków</option>
+                            <option value="Śląsk">Śląsk & Tychy / Katowice</option>
+                            <option value="Wielkopolska">Wielkopolska & Poznań</option>
+                            <option value="Łódzkie">Łódzkie & Łódź</option>
+                            <option value="Zachodniopomorskie">Zachodniopomorskie</option>
+                            <option value="Podlasie">Podlasie & Białystok</option>
+                            <option value="Podkarpacie">Bieszczady / Podkarpacie</option>
+                            <option value="Mazury">Warmia i Mazury</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-bark-800/70 mb-1.5">Miasto i dokładny adres / wejście *</label>
+                    <input type="text" id="new-address" required placeholder="np. Gdynia, wejście na plażę nr 18" class="w-full px-4 py-3 rounded-xl bg-white border border-cream-200 text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-500">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-bark-800/70 mb-2">Psie udogodnienia:</label>
+                    <div class="grid grid-cols-2 gap-2 text-xs font-semibold">
+                        <label class="flex items-center gap-2 bg-white p-2.5 rounded-xl border border-cream-200 cursor-pointer">
+                            <input type="checkbox" name="new-amenities" value="Woda i smaczki" checked class="accent-terracotta-500 w-4 h-4">
+                            <span>🥣 Woda i smaczki</span>
+                        </label>
+                        <label class="flex items-center gap-2 bg-white p-2.5 rounded-xl border border-cream-200 cursor-pointer">
+                            <input type="checkbox" name="new-amenities" value="Darmowy wstęp dla psa" checked class="accent-terracotta-500 w-4 h-4">
+                            <span>🎟️ Darmowy wstęp</span>
+                        </label>
+                        <label class="flex items-center gap-2 bg-white p-2.5 rounded-xl border border-cream-200 cursor-pointer">
+                            <input type="checkbox" name="new-amenities" value="Bez smyczy / Ogrodzone" class="accent-terracotta-500 w-4 h-4">
+                            <span>🐕 Bez smyczy / Ogrodzone</span>
+                        </label>
+                        <label class="flex items-center gap-2 bg-white p-2.5 rounded-xl border border-cream-200 cursor-pointer">
+                            <input type="checkbox" name="new-amenities" value="Psie menu" class="accent-terracotta-500 w-4 h-4">
+                            <span>🦴 Psie menu</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-bark-800/70 mb-1.5">Zasady dla psów (smycz, kaganiec, opłaty)</label>
+                    <input type="text" id="new-rules" placeholder="np. Pies na smyczy wewnątrz lokalu, w ogrodzie luzem" class="w-full px-4 py-3 rounded-xl bg-white border border-cream-200 text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-500">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-bark-800/70 mb-1.5">Opis miejsca *</label>
+                    <textarea id="new-desc" rows="3" required placeholder="Opisz krótko to miejsce i dlaczego warto tam zabrać psa..." class="w-full px-4 py-3 rounded-xl bg-white border border-cream-200 text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-500"></textarea>
+                </div>
+
+                <div class="pt-3 flex items-center justify-end gap-3 border-t border-cream-200">
+                    <button type="button" onclick="closeAddModal()" class="px-5 py-2.5 rounded-xl text-sm font-bold text-bark-800 hover:bg-cream-200/60">Anuluj</button>
+                    <button type="submit" class="px-6 py-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-sm font-bold shadow-md">
+                        Dodaj miejsce
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 3: SZCZEGÓŁY GABINETU WETERYNARYJNEGO                          -->
+    <!-- ===================================================================== -->
+    <div id="vet-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-bark-900/60 backdrop-blur-sm transition-opacity">
+        <div class="bg-cream-50 w-full max-w-2xl rounded-[2rem] shadow-2xl border border-cream-200 overflow-hidden max-h-[90vh] flex flex-col">
+            <!-- Nagłówek modala weterynarza -->
+            <div class="bg-sage-700 text-white p-6 sm:p-8 relative shrink-0">
+                <button onclick="closeVetModal()" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+
+                <div class="flex flex-wrap items-center gap-2 mb-3">
+                    <span id="vet-modal-24h" class="hidden px-3 py-1 rounded-full bg-terracotta-500 text-white text-xs font-extrabold tracking-wide shadow-xs">
+                        🚨 DYŻUR CAŁODOBOWY 24/7
+                    </span>
+                    <span id="vet-modal-region" class="px-3 py-1 rounded-full bg-white/15 text-cream-50 text-xs font-semibold"></span>
+                    <span id="vet-modal-community" class="hidden px-3 py-1 rounded-full bg-mustard-400 text-bark-900 text-xs font-extrabold">
+                        ⭐ Polecany przez społeczność
+                    </span>
+                </div>
+
+                <h3 id="vet-modal-name" class="font-serif text-2xl sm:text-3xl font-bold leading-tight pr-10"></h3>
+                <p id="vet-modal-doctor" class="text-sage-100 text-sm sm:text-base font-semibold mt-1.5 flex items-center gap-2">
+                    <i data-lucide="user-check" class="w-4 h-4 text-mustard-400 shrink-0"></i>
+                    <span></span>
+                </p>
+            </div>
+
+            <!-- Treść przewijalna -->
+            <div class="p-6 sm:p-8 overflow-y-auto space-y-6">
+                <!-- Kontakt i godziny -->
+                <div class="grid sm:grid-cols-2 gap-4">
+                    <div class="bg-white p-4 rounded-2xl border border-cream-200 flex items-start gap-3">
+                        <i data-lucide="map-pin" class="w-5 h-5 text-terracotta-500 shrink-0 mt-0.5"></i>
+                        <div>
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-bark-800/50">Adres gabinetu</p>
+                            <p id="vet-modal-address" class="text-sm font-semibold text-bark-900 mt-0.5"></p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-4 rounded-2xl border border-cream-200 flex items-start gap-3">
+                        <i data-lucide="phone-call" class="w-5 h-5 text-sage-600 shrink-0 mt-0.5"></i>
+                        <div>
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-bark-800/50">Telefon kontaktowy</p>
+                            <a id="vet-modal-phone" href="" class="text-base font-extrabold text-sage-700 hover:text-terracotta-600 transition-colors mt-0.5 block"></a>
+                            <p id="vet-modal-hours" class="text-xs text-bark-800/70 mt-1"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Opis i podejście do zwierząt -->
+                <div>
+                    <h4 class="font-serif text-lg font-bold text-bark-900 mb-2">O klinice i podejściu do zwierząt</h4>
+                    <p id="vet-modal-desc" class="text-sm sm:text-base text-bark-800/85 leading-relaxed"></p>
+                </div>
+
+                <!-- Specjalizacje -->
+                <div>
+                    <p class="text-xs font-bold uppercase tracking-wider text-bark-800/50 mb-2.5">Zakres usług i specjalizacje</p>
+                    <div id="vet-modal-specs" class="flex flex-wrap gap-2"></div>
+                </div>
+
+                <!-- Udogodnienia -->
+                <div>
+                    <p class="text-xs font-bold uppercase tracking-wider text-bark-800/50 mb-2.5">Udogodnienia dla pacjenta i opiekuna</p>
+                    <div id="vet-modal-features" class="flex flex-wrap gap-2"></div>
+                </div>
+            </div>
+
+            <!-- Dolny pasek akcji -->
+            <div class="p-4 sm:px-8 sm:py-5 bg-white border-t border-cream-200 flex flex-wrap items-center justify-between gap-3 shrink-0">
+                <a id="vet-modal-call-cta" href="" class="px-5 py-3 rounded-xl bg-cream-100 hover:bg-cream-200 text-bark-900 text-sm font-bold transition-colors flex items-center gap-2">
+                    <i data-lucide="phone" class="w-4 h-4 text-sage-600"></i>
+                    <span>Zadzwoń teraz</span>
+                </a>
+                <button id="vet-modal-fav-btn" class="flex-1 sm:flex-initial px-6 py-3 rounded-xl bg-sage-600 hover:bg-sage-700 text-white text-sm font-bold transition-all shadow-md flex items-center justify-center gap-2">
+                    <!-- Dynamiczny tekst -->
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 4: DODAJ ZNANEGO WETERYNARZA                                    -->
+    <!-- ===================================================================== -->
+    <div id="add-vet-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-bark-900/60 backdrop-blur-sm">
+        <div class="bg-cream-50 w-full max-w-xl rounded-[2rem] shadow-2xl border border-cream-200 overflow-hidden max-h-[92vh] flex flex-col">
+            <div class="px-6 py-5 bg-white border-b border-cream-200 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-sage-100 text-sage-600 flex items-center justify-center">
+                        <i data-lucide="stethoscope" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-serif text-xl font-bold text-bark-900">Dodaj znanego weterynarza</h3>
+                        <p class="text-[11px] text-bark-800/60">Poleć sprawdzonego lekarza lub klinikę innym psiarzom</p>
+                    </div>
+                </div>
+                <button onclick="closeAddVetModal()" class="w-9 h-9 rounded-full hover:bg-cream-100 flex items-center justify-center text-bark-800">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form id="add-vet-form" class="p-6 overflow-y-auto space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-bark-800/70 mb-1.5">Nazwa gabinetu / kliniki *</label>
+                        <input type="text" id="vet-new-name" required placeholder="np. Przychodnia Weterynaryjna Łapa" class="w-full px-4 py-3 rounded-xl bg-white border border-cream-200 text-sm focus:outline-none focus:ring-2 focus:ring-sage-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-bark-800/70 mb-1.5">Polecany lekarz weterynarii *</label>
+                        <input type="text" id="vet-new-doctor" required placeholder="np. lek. wet. Anna Kowalska" class="w-full px-4 py-3 rounded-xl bg-white border border-cream-200 text-sm focus:outline-none focus:ring-2 focus:ring-sage-500">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-bark-800/70 mb-1.5">Region *</label>
+                        <select id="vet-new-region" class="w-full px-4 py-3 rounded-xl bg-white border border-cream-200 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-sage-500">
+                            <option value="Mazowsze">Mazowsze & Warszawa</option>
+                            <option value="Śląsk">Śląsk & Tychy / Katowice</option>
+                            <option value="Małopolska">Małopolska & Kraków</option>
+                            <option value="Dolny Śląsk">Dolny Śląsk & Wrocław</option>
+                            <option value="Pomorze">Pomorze & Trójmiasto</option>
+                            <option value="Wielkopolska">Wielkopolska & Poznań</option>
+                            <option value="Łódzkie">Łódzkie & Łódź</option>
+                            <option value="Zachodniopomorskie">Zachodniopomorskie</option>
+                            <option value="Podlasie">Podlasie & Białystok</option>
+                            <option value="Podkarpacie">Bieszczady / Podkarpacie</option>
+                            <option value="Mazury">Warmia i Mazury</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-bark-800/70 mb-1.5">Telefon kontaktowy *</label>
+                        <input type="tel" id="vet-new-phone" required placeholder="np. +48 22 123 45 67" class="w-full px-4 py-3 rounded-xl bg-white border border-cream-200 text-sm focus:outline-none focus:ring-2 focus:ring-sage-500">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-bark-800/70 mb-1.5">Miasto i dokładny adres *</label>
+                    <input type="text" id="vet-new-address" required placeholder="np. Tychy, ul. Edukacji 48" class="w-full px-4 py-3 rounded-xl bg-white border border-cream-200 text-sm focus:outline-none focus:ring-2 focus:ring-sage-500">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-bark-800/70 mb-1.5">Godziny otwarcia</label>
+                        <input type="text" id="vet-new-hours" placeholder="np. Pn-Pt 8:00-20:00, Sob 9:00-14:00" class="w-full px-4 py-3 rounded-xl bg-white border border-cream-200 text-sm focus:outline-none focus:ring-2 focus:ring-sage-500">
+                    </div>
+                    <div class="pt-2 sm:pt-5">
+                        <label class="flex items-center gap-2.5 bg-terracotta-50 border border-terracotta-500/25 p-3 rounded-xl cursor-pointer">
+                            <input type="checkbox" id="vet-new-24h" class="accent-terracotta-500 w-4 h-4">
+                            <span class="text-xs font-bold text-terracotta-700">🚨 Dyżur całodobowy 24/7</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-bark-800/70 mb-2">Specjalizacje gabinetu:</label>
+                    <div class="grid grid-cols-2 gap-2 text-xs font-semibold">
+                        <label class="flex items-center gap-2 bg-white p-2.5 rounded-xl border border-cream-200 cursor-pointer">
+                            <input type="checkbox" name="vet-new-specs" value="Interna i Profilaktyka" checked class="accent-sage-600 w-4 h-4">
+                            <span>🩺 Interna i Profilaktyka</span>
+                        </label>
+                        <label class="flex items-center gap-2 bg-white p-2.5 rounded-xl border border-cream-200 cursor-pointer">
+                            <input type="checkbox" name="vet-new-specs" value="Chirurgia i Ortopedia" class="accent-sage-600 w-4 h-4">
+                            <span>🦴 Chirurgia i Ortopedia</span>
+                        </label>
+                        <label class="flex items-center gap-2 bg-white p-2.5 rounded-xl border border-cream-200 cursor-pointer">
+                            <input type="checkbox" name="vet-new-specs" value="Kardiologia" class="accent-sage-600 w-4 h-4">
+                            <span>❤️ Kardiologia</span>
+                        </label>
+                        <label class="flex items-center gap-2 bg-white p-2.5 rounded-xl border border-cream-200 cursor-pointer">
+                            <input type="checkbox" name="vet-new-specs" value="Dermatologia" class="accent-sage-600 w-4 h-4">
+                            <span>✨ Dermatologia</span>
+                        </label>
+                        <label class="flex items-center gap-2 bg-white p-2.5 rounded-xl border border-cream-200 cursor-pointer">
+                            <input type="checkbox" name="vet-new-specs" value="Stomatologia" class="accent-sage-600 w-4 h-4">
+                            <span>🦷 Stomatologia</span>
+                        </label>
+                        <label class="flex items-center gap-2 bg-white p-2.5 rounded-xl border border-cream-200 cursor-pointer">
+                            <input type="checkbox" name="vet-new-specs" value="Okulistyka" class="accent-sage-600 w-4 h-4">
+                            <span>👁️ Okulistyka</span>
+                        </label>
+                        <label class="flex items-center gap-2 bg-white p-2.5 rounded-xl border border-cream-200 cursor-pointer">
+                            <input type="checkbox" name="vet-new-specs" value="Diagnostyka (RTG/USG/MRI)" class="accent-sage-600 w-4 h-4">
+                            <span>🔬 Diagnostyka (RTG/USG)</span>
+                        </label>
+                        <label class="flex items-center gap-2 bg-white p-2.5 rounded-xl border border-cream-200 cursor-pointer">
+                            <input type="checkbox" name="vet-new-specs" value="Behawiorystyka / Fear Free" class="accent-sage-600 w-4 h-4">
+                            <span>💚 Fear Free / Behawior</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-bark-800/70 mb-2">Udogodnienia:</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs font-semibold">
+                        <label class="flex items-center gap-2 bg-white p-2.5 rounded-xl border border-cream-200 cursor-pointer">
+                            <input type="checkbox" name="vet-new-features" value="Przyjazny lękliwym psom (Fear Free)" checked class="accent-sage-600 w-4 h-4">
+                            <span>🐾 Fear Free</span>
+                        </label>
+                        <label class="flex items-center gap-2 bg-white p-2.5 rounded-xl border border-cream-200 cursor-pointer">
+                            <input type="checkbox" name="vet-new-features" value="Parking pod kliniką" class="accent-sage-600 w-4 h-4">
+                            <span>🅿️ Parking</span>
+                        </label>
+                        <label class="flex items-center gap-2 bg-white p-2.5 rounded-xl border border-cream-200 cursor-pointer">
+                            <input type="checkbox" name="vet-new-features" value="Szpital / OIOM" class="accent-sage-600 w-4 h-4">
+                            <span>🏥 Szpital / OIOM</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-bark-800/70 mb-1.5">Twoja rekomendacja (dlaczego warto polecić tego lekarza?) *</label>
+                    <textarea id="vet-new-desc" rows="3" required placeholder="Opisz podejście do psa, cierpliwość lekarza, trafną diagnozę lub wyposażenie gabinetu..." class="w-full px-4 py-3 rounded-xl bg-white border border-cream-200 text-sm focus:outline-none focus:ring-2 focus:ring-sage-500"></textarea>
+                </div>
+
+                <div class="pt-3 flex items-center justify-end gap-3 border-t border-cream-200">
+                    <button type="button" onclick="closeAddVetModal()" class="px-5 py-2.5 rounded-xl text-sm font-bold text-bark-800 hover:bg-cream-200/60">Anuluj</button>
+                    <button type="submit" class="px-6 py-2.5 rounded-xl bg-sage-600 hover:bg-sage-700 text-white text-sm font-bold shadow-md">
+                        Dodaj weterynarza
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- SZUFLADA (DRAWER): MÓJ PSI PLAN (ULUBIONE MIEJSCA + WETERYNARZE ICE)  -->
+    <!-- ===================================================================== -->
+    <div id="plan-drawer-backdrop" onclick="togglePlanDrawer()" class="fixed inset-0 z-50 hidden bg-bark-900/50 backdrop-blur-xs transition-opacity"></div>
+    <aside id="plan-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-cream-50 shadow-2xl border-l border-cream-200 transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="p-6 bg-white border-b border-cream-200 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-terracotta-100 text-terracotta-600 flex items-center justify-center">
+                    <i data-lucide="heart" class="w-5 h-5 fill-terracotta-500"></i>
+                </div>
+                <div>
+                    <h3 class="font-serif text-xl font-bold text-bark-900">Mój Psi Plan</h3>
+                    <p class="text-xs text-bark-800/60">Miejsca na wyjazd & kontakty ICE do weterynarzy</p>
+                </div>
+            </div>
+            <button onclick="togglePlanDrawer()" class="w-9 h-9 rounded-full hover:bg-cream-100 flex items-center justify-center text-bark-800">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <div id="plan-items-container" class="flex-1 overflow-y-auto p-6 space-y-6">
+            <!-- Elementy ulubione (miejsca + weterynarze) renderowane przez JS -->
+        </div>
+
+        <div class="p-5 bg-white border-t border-cream-200">
+            <button onclick="copyPlanToClipboard()" id="copy-plan-btn" class="w-full py-3.5 px-5 rounded-2xl bg-bark-900 hover:bg-terracotta-600 text-white text-sm font-bold transition-colors flex items-center justify-center gap-2 shadow-sm">
+                <i data-lucide="share-2" class="w-4 h-4"></i>
+                <span>Skopiuj plan i numery ICE</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- SKRYPT LOGIKI APLIKACJI -->
+    <script>
+        // =========================================================================
+        // 1. BAZA PRAWDZIWYCH, KULTOWYCH MIEJSC PRZYJAZNYCH PSOM W POLSCE
+        // =========================================================================
+        const initialPlaces = [
+            {
+                id: 1,
+                name: "Plaża dla psów w Gdyni Orłowie",
+                category: "Plaże & Jeziora",
+                region: "Pomorze",
+                address: "Gdynia Orłowo, wejścia na plażę nr 18 oraz nr 19 (ok. 100 m w stronę Sopotu)",
+                rating: "4.9",
+                reviewsCount: 342,
+                image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80",
+                description: "Jedna z najbardziej kultowych i lubianych psich plaż nad polskim morzem. Wyznaczony odcinek wybrzeża z malowniczym widokiem na Klif Orłowski, gdzie czworonogi mogą legalnie biegać bez smyczy przez cały rok i pływać w Bałtyku.",
+                rules: "W wyznaczonej strefie pies może biegać luzem pod kontrolą opiekuna. W okresie letnim (1 maja – 30 września) poza strefą obowiązuje zakaz wprowadzania psów na plaże strzeżone.",
+                tip: "Przyjdźcie wcześnie rano o wschodzie słońca – światło przy Klifie Orłowskim jest magiczne, a plaża niemal pusta!",
+                amenities: ["Bez smyczy / Ogrodzone", "Darmowy wstęp dla psa"]
+            },
+            {
+                id: 2,
+                name: "Karkonoski Park Narodowy – Szlak na Szrenicę",
+                category: "Góry & Szlaki",
+                region: "Dolny Śląsk",
+                address: "Szklarska Poręba – Wodospad Kamieńczyka – Hala Szrenicka – Szrenica (1362 m n.p.m.)",
+                rating: "4.9",
+                reviewsCount: 289,
+                image: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80",
+                description: "Karkonoski Park Narodowy to jeden z nielicznych parków narodowych w Polsce otwartych dla turystów z psami! Trasa z Szklarskiej Poręby na Szrenicę i dalej grzbietem w stronę Śnieżnych Kotłów oferuje zapierające dech panoramy.",
+                rules: "Pies musi znajdować się na smyczy na całym terenie KPN (zalecany również kaganiec w zatłoczonych miejscach i schroniskach). Obowiązuje bilet wstępu do KPN.",
+                tip: "W schronisku na Hali Szrenickiej oraz w Samotni psy są mile widziane w przedsionku i na tarasie, gdzie zawsze czeka świeża woda.",
+                amenities: ["Woda i smaczki", "Darmowy wstęp dla psa"]
+            },
+            {
+                id: 3,
+                name: "STOR Cafe (Powiśle & Bracka)",
+                category: "Kawiarnie & Gastro",
+                region: "Mazowsze",
+                address: "Warszawa, ul. Tamka 33 (Powiśle) oraz ul. Bracka 18 (Śródmieście)",
+                rating: "4.8",
+                reviewsCount: 215,
+                image: "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=900&q=80",
+                description: "Legendarna warszawska kawiarnia specialty z mnóstwem zieleni, domowymi wypiekami i bezwarunkową miłością do psów. Bariści znają po imieniu większość stałych czworonożnych bywalców.",
+                rules: "Psy mile widziane zarówno wewnątrz lokalu, jak i w ogródku. Wskazana smycz ze względu na kameralną przestrzeń.",
+                tip: "Zapytaj przy barze o naturalne psie ciasteczka – często czekają w słoiku przy kasie!",
+                amenities: ["Woda i smaczki", "Darmowy wstęp dla psa", "Psie menu"]
+            },
+            {
+                id: 4,
+                name: "Chatka Górzystów (Góry Izerskie)",
+                category: "Góry & Szlaki",
+                region: "Dolny Śląsk",
+                address: "Hala Izerska, 59-850 Świeradów-Zdrój (dojście ze Świeradowa lub Jakuszyc)",
+                rating: "5.0",
+                reviewsCount: 412,
+                image: "https://images.unsplash.com/photo-1518732714860-b62714ce0c59?auto=format&fit=crop&w=900&q=80",
+                description: "Kultowe górskie schronisko na malowniczej Hali Izerskiej, słynące z najlepszych biszkoptowych naleśników z jagodami w Polsce. Łagodne, szerokie szlaki Gór Izerskich są idealne dla psów w każdym wieku.",
+                rules: "Psy są mile widziane przed schroniskiem na ogromnej polanie oraz w wyznaczonej części sali. Brak zakazu wprowadzania psów w Górach Izerskich.",
+                tip: "Idealna trasa na rozruch dla psich seniorów lub szczeniaków – z Jakuszyc prowadzi tu łagodna, szeroka droga szutrowa (ok. 1,5h spaceru).",
+                amenities: ["Woda i smaczki", "Darmowy wstęp dla psa"]
+            },
+            {
+                id: 5,
+                name: "Plaża dla psów w Sopocie (Koliba)",
+                category: "Plaże & Jeziora",
+                region: "Pomorze",
+                address: "Sopot, wejścia na plażę nr 43–45 (okolice restauracji Koliba / granica z Gdańskiem)",
+                rating: "4.8",
+                reviewsCount: 198,
+                image: "https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=900&q=80",
+                description: "Szeroka, czysta i bardzo zadbana plaża dla psów w Sopocie, wyposażona w kosze na psie odchody i dystrybutory woreczków. Świetnie skomunikowana z nadmorskim parkiem spacerowym.",
+                rules: "Strefa dostępna dla psów przez cały rok. W sezonie letnim psy mogą przebywać na plaży w Sopocie wyłącznie w wyznaczonym sektorze (wejścia 43–45).",
+                tip: "Tuż obok znajduje się przyjazna psom restauracja Koliba, gdzie można zjeść obiad na tarasie z widokiem na morze.",
+                amenities: ["Bez smyczy / Ogrodzone", "Darmowy wstęp dla psa", "Woda i smaczki"]
+            },
+            {
+                id: 6,
+                name: "Pole Mokotowskie",
+                category: "Parki & Wybiegi",
+                region: "Mazowsze",
+                address: "Warszawa, al. Niepodległości / ul. Batorego / ul. Żwirki i Wigury",
+                rating: "4.8",
+                reviewsCount: 510,
+                image: "https://images.unsplash.com/photo-1601758124510-52d02ddb7cbd?auto=format&fit=crop&w=900&q=80",
+                description: "Zielone serce Warszawy i prawdziwy raj dla psiarzy po gruntownej rewitalizacji. Rozległe polany, znaturalizowane stawy z bezpiecznym zejściem do wody dla psów oraz liczne psiolubne puby wokół parku.",
+                rules: "W strefach rekreacyjnych psy na smyczy, natomiast na wielu polanach odbywają się codziennie integracyjne spotkania psiarzy. W okolicy działa kilka świetnych lokali (np. Jeff's, Lolek).",
+                tip: "Odwiedźcie nową strefę wodną w zachodniej części parku – psy uwielbiają tam brodzić w upalne dni.",
+                amenities: ["Woda i smaczki", "Darmowy wstęp dla psa"]
+            },
+            {
+                id: 7,
+                name: "Leśny Glamping & Osada dla Psiarzy na Mazurach",
+                category: "Noclegi & Glamping",
+                region: "Mazury",
+                address: "Okolice Rucianego-Nidy i Puszczy Piskiej, Warmińsko-Mazurskie",
+                rating: "5.0",
+                reviewsCount: 146,
+                image: "https://images.unsplash.com/photo-1523987355523-c7b5b0dd90a7?auto=format&fit=crop&w=900&q=80",
+                description: "Kameralne domki całoroczne i namioty glampingowe stworzone wyłącznie z myślą o gościach z psami. Każdy domek posiada własną, wysoką, szczelnie ogrodzoną działkę oraz bezpośredni dostęp do lasu i jeziora.",
+                rules: "Psy przebywają całkowicie za darmo, bez limitu liczby psów na domek! Brak wymagań dotyczących rasy czy wielkości.",
+                tip: "Na powitanie każdy pies dostaje pakiet naturalnych gryzaków, legowisko ortopedyczne oraz ręcznik do wycierania łap po kąpieli w jeziorze.",
+                amenities: ["Bez smyczy / Ogrodzone", "Darmowy wstęp dla psa", "Woda i smaczki", "Psie menu"]
+            },
+            {
+                id: 8,
+                name: "Bulwary Wiślane & Zakrzówek (część parkowa)",
+                category: "Parki & Wybiegi",
+                region: "Małopolska",
+                address: "Kraków, Bulwar Czerwieński / Bulwar Inflancki oraz Park Zakrzówek",
+                rating: "4.7",
+                reviewsCount: 380,
+                image: "https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=900&q=80",
+                description: "Najpopularniejsza trasa spacerowa w Krakowie z widokiem na Zamek Królewski na Wawelu, połączona z malowniczymi ścieżkami spacerowymi wokół skałek Zakrzówka.",
+                rules: "Na bulwarach oraz ścieżkach leśnych Zakrzówka obowiązuje smycz (na samych pomostach kąpieliska Zakrzówek obowiązuje zakaz wprowadzania psów – spacerujemy górnymi alejkami).",
+                tip: "Po spacerze wstąpcie na Kazimierz (np. do kawiarni Massolit Books & Cafe lub Cytat Cafe), gdzie psy są zawsze ciepło witane.",
+                amenities: ["Woda i smaczki", "Darmowy wstęp dla psa"]
+            },
+            {
+                id: 9,
+                name: "Plaża dla psów w Świnoujściu",
+                category: "Plaże & Jeziora",
+                region: "Pomorze",
+                address: "Świnoujście, odcinek plaży w kierunku falochronu zachodniego i wiatraka Stawa Młyny",
+                rating: "4.9",
+                reviewsCount: 274,
+                image: "https://images.unsplash.com/photo-1534361960057-19889db9621e?auto=format&fit=crop&w=900&q=80",
+                description: "Najszersza piaszczysta plaża w Polsce oferuje specjalnie wydzielony, długi sektor dla psów. Miękki, drobny piasek i łagodne zejście do wody sprawiają, że to wymarzone miejsce na długie aportowanie.",
+                rules: "Wyznaczona strefa dla psów oznaczona tablicami informacyjnymi. Zapewnione kosze i woreczki na nieczystości.",
+                tip: "Połączcie plażowanie ze spacerem pod kultowy wiatrak Stawa Młyny na końcu falochronu!",
+                amenities: ["Bez smyczy / Ogrodzone", "Darmowy wstęp dla psa"]
+            },
+            {
+                id: 10,
+                name: "Beskid Śląski: Szyndzielnia i Klimczok",
+                category: "Góry & Szlaki",
+                region: "Śląsk",
+                address: "Bielsko-Biała (Olszówka) – Szyndzielnia (1028 m) – Klimczok (1117 m)",
+                rating: "4.8",
+                reviewsCount: 263,
+                image: "https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=900&q=80",
+                description: "Ulubiony weekendowy cel mieszkańców Śląska i Podbeskidzia. Beskid Śląski nie jest parkiem narodowym, dzięki czemu wszystkie szlaki są w pełni otwarte dla wędrowców z psami.",
+                rules: "Psy na szlakach leśnych powinny być prowadzone na smyczy. W kolejce gondolowej na Szyndzielnię pies musi mieć kaganiec i smycz (obowiązuje bilet dla psa).",
+                tip: "W Schronisku PTTK na Klimczoku znajduje się poidło dla psów przed wejściem oraz duża polana idealna na odpoczynek.",
+                amenities: ["Woda i smaczki", "Darmowy wstęp dla psa"]
+            },
+            {
+                id: 11,
+                name: "Bieszczady: Jezioro Solińskie i Rezerwat Sine Wiry",
+                category: "Góry & Szlaki",
+                region: "Podkarpacie",
+                address: "Polańczyk / Solina oraz ścieżka przyrodnicza Sine Wiry (okolice Wetliny/Cisnej)",
+                rating: "4.9",
+                reviewsCount: 192,
+                image: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80",
+                description: "Choć na teren Bieszczadzkiego Parku Narodowego nie wolno wchodzić z psem, całe Bieszczady wokół Jeziora Solińskiego, pasmo Otrytu czy malownicze Sine Wiry stoją przed psiarzami otworem!",
+                rules: "Pies na smyczy ze względu na bogatą dziką zwierzynę w lasach bieszczadzkich.",
+                tip: "W Cisnej zajrzyjcie do słynnej karczmy Siekierezada (ogródek jest bardzo psiolubny), a nad Soliną można wynająć rowerek wodny z psem.",
+                amenities: ["Darmowy wstęp dla psa", "Woda i smaczki"]
+            },
+            {
+                id: 12,
+                name: "Jezioro Rusałka i Lasek Marceliński",
+                category: "Parki & Wybiegi",
+                region: "Wielkopolska",
+                address: "Poznań, ul. Golęcińska / Lasek Marceliński (ul. Strzegomska)",
+                rating: "4.7",
+                reviewsCount: 230,
+                image: "https://images.unsplash.com/photo-1537151608828-ea2b11777ee8?auto=format&fit=crop&w=900&q=80",
+                description: "Zielone płuca Poznania! Pętla wokół Jeziora Rusałka (ok. 3,5 km) oraz pobliski Lasek Marceliński z jednym z najlepszych ogrodzonych wybiegów dla psów w Wielkopolsce.",
+                rules: "W Lasku Marcelińskim znajduje się duży, ogrodzony wybieg z przeszkodami agility, gdzie psy mogą biegać bez smyczy.",
+                tip: "Na poznańskich Jeżycach (np. w kawiarni Dąbrowskiego 42 lub UNO) po spacerze dostaniecie świetną kawę i miskę wody dla pupila.",
+                amenities: ["Bez smyczy / Ogrodzone", "Darmowy wstęp dla psa", "Woda i smaczki"]
+            },
+            {
+                id: 13,
+                name: "Wyspa Słodowa i Park Szczytnicki",
+                category: "Parki & Wybiegi",
+                region: "Dolny Śląsk",
+                address: "Wrocław, Wyspa Słodowa (Śródmieście) oraz okolice Hali Stulecia",
+                rating: "4.8",
+                reviewsCount: 310,
+                image: "https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=900&q=80",
+                description: "Wrocław to jedno z najbardziej przyjaznych psom miast w Polsce. Wyspa Słodowa tętni życiem towarzyskim nad Odrą, a rozległy Park Szczytnicki zachwyca starodrzewem i alejkami spacerowymi.",
+                rules: "W parkach miejskich Wrocławia pies może być spuszczony ze smyczy wyłącznie w miejscach mało uczęszczanych, pod pełną kontrolą opiekuna (poza psami ras uznawanych za agresywne).",
+                tip: "W okolicach Nadodrza i Rynku znajdziecie dziesiątki psiolubnych kawiarni, m.in. Giselle French Bakery czy Etno Cafe.",
+                amenities: ["Woda i smaczki", "Darmowy wstęp dla psa"]
+            },
+            {
+                id: 14,
+                name: "Góry Stołowe – Błędne Skały i Szczeliniec (Szlak Pasterki)",
+                category: "Góry & Szlaki",
+                region: "Dolny Śląsk",
+                address: "Karłów / Pasterka, Park Narodowy Gór Stołowych",
+                rating: "4.8",
+                reviewsCount: 205,
+                image: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=900&q=80",
+                description: "Park Narodowy Gór Stołowych zezwala na wprowadzanie psów na szlaki turystyczne! Fantazyjne formacje skalne i leśne trakty wokół Pasterki to niezapomniana przygoda.",
+                rules: "Obowiązkowa smycz przez całą trasę. Uwaga: na wąskie tarasy widokowe samego Szczelińca Wielkiego i labiryntu Błędnych Skał niektóre przejścia są bardzo ciasne dla dużych psów.",
+                tip: "Zatrzymajcie się w kultowym Schronisku Pasterka – uwielbiają tam psy i serwują genialne jedzenie!",
+                amenities: ["Woda i smaczki", "Darmowy wstęp dla psa"]
+            },
+            {
+                id: 15,
+                name: "Pies Czy Suka – Koncept & Kawiarnia",
+                category: "Kawiarnie & Gastro",
+                region: "Mazowsze",
+                address: "Warszawa, ul. Szpitalna 8A / Mokotów",
+                rating: "4.9",
+                reviewsCount: 178,
+                image: "https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&w=900&q=80",
+                description: "Miejsce stworzone z myślą o czworonogach i ich opiekunach. Stylowe wnętrze, świetna kawa, psie przysmaki rzemieślnicze oraz kącik z designerskimi akcesoriami dla psów.",
+                rules: "Psy są tu najważniejszymi gośćmi! Mile widziane wszystkie rozmiary i charaktery.",
+                tip: "Idealne miejsce na psią randkę przy kawie i specjalnym psim 'puppuccino' z bitą śmietaną bez laktozy.",
+                amenities: ["Woda i smaczki", "Darmowy wstęp dla psa", "Psie menu"]
+            }
+        ];
+
+        // =========================================================================
+        // 1B. BAZA RENOMOWANYCH GABINETÓW I KLINIK WETERYNARYJNYCH W POLSCE
+        // =========================================================================
+        const initialVets = [
+            {
+                id: 101,
+                name: "Klinika Weterynaryjna Multiwet",
+                doctor: "Zespół specjalistów pod kier. dr n. wet. Marka Galantego",
+                city: "Warszawa",
+                region: "Mazowsze",
+                address: "Warszawa (Mokotów), ul. Gagarina 5",
+                phone: "+48 22 841 44 40",
+                hours: "Całodobowo 24/7 (również w niedziele i święta)",
+                is24h: true,
+                isCommunity: false,
+                specialties: ["Całodobowe 24/7 / Pogotowie", "Chirurgia i Ortopedia", "Kardiologia", "Diagnostyka (RTG/USG/MRI)", "Interna i Profilaktyka"],
+                features: ["Dyżur 24/7", "Szpital / OIOM", "Parking pod kliniką"],
+                description: "Jedna z najbardziej znanych całodobowych klinik referencyjnych w Polsce z pełnym zapleczem szpitalnym, własnym laboratorium, tomografem komputerowym, RTG cyfrowym oraz dyżurem chirurgicznym przez całą dobę."
+            },
+            {
+                id: 102,
+                name: "Klinika Weterynaryjna Bemowo",
+                doctor: "Zespół lekarzy specjalistów (chirurgia, okulistyka, interna)",
+                city: "Warszawa",
+                region: "Mazowsze",
+                address: "Warszawa (Bemowo), ul. Powstańców Śląskich 101",
+                phone: "+48 22 638 39 14",
+                hours: "Całodobowo 24/7 – ostry dyżur i szpital",
+                is24h: true,
+                isCommunity: false,
+                specialties: ["Całodobowe 24/7 / Pogotowie", "Chirurgia i Ortopedia", "Stomatologia", "Okulistyka", "Interna i Profilaktyka"],
+                features: ["Dyżur 24/7", "Szpital / OIOM", "Parking pod kliniką"],
+                description: "Renomowana warszawska klinika działająca 24/7 z oddziałem szpitalnym, bankiem krwi oraz szerokim zespołem konsultantów z zakresu okulistyki, stomatologii i chirurgii miękkiej."
+            },
+            {
+                id: 103,
+                name: "Klinika Weterynaryjna Teodorowscy",
+                doctor: "lek. wet. Krzysztof Teodorowski & zespół neurochirurgów",
+                city: "Mikołów",
+                region: "Śląsk",
+                address: "Mikołów (aglomeracja śląska), ul. Żwirki i Wigury 5",
+                phone: "+48 32 738 40 41",
+                hours: "Całodobowo 24/7 – szpital i diagnostyka zaawansowana",
+                is24h: true,
+                isCommunity: false,
+                specialties: ["Całodobowe 24/7 / Pogotowie", "Chirurgia i Ortopedia", "Diagnostyka (RTG/USG/MRI)", "Interna i Profilaktyka"],
+                features: ["Dyżur 24/7", "Szpital / OIOM", "Parking pod kliniką"],
+                description: "Wiodący ośrodek referencyjny na Śląsku znany w całej Polsce z zaawansowanej neurologii, neurochirurgii, rezonansu magnetycznego (MRI), tomografii oraz profesjonalnej rehabilitacji psów."
+            },
+            {
+                id: 104,
+                name: "Klinika Weterynaryjna Arka",
+                doctor: "Zespół specjalistów onkologii, kardiologii i chirurgii",
+                city: "Kraków",
+                region: "Małopolska",
+                address: "Kraków (Bieżanów-Prokocim), ul. Chłopska 2A",
+                phone: "+48 12 658 83 65",
+                hours: "Całodobowo 24/7 – szpital i pogotowie weterynaryjne",
+                is24h: true,
+                isCommunity: false,
+                specialties: ["Całodobowe 24/7 / Pogotowie", "Kardiologia", "Chirurgia i Ortopedia", "Diagnostyka (RTG/USG/MRI)", "Interna i Profilaktyka"],
+                features: ["Dyżur 24/7", "Szpital / OIOM", "Parking pod kliniką"],
+                description: "Największy całodobowy szpital weterynaryjny w Krakowie. Oferuje całodobową opiekę intensywnej terapii, specjalistyczne konsultacje kardiologiczne, onkologiczne oraz rozbudowaną diagnostykę obrazową."
+            },
+            {
+                id: 105,
+                name: "Przychodnia Weterynaryjna Therios",
+                doctor: "lek. wet. Maja Ingarden & dr n. wet. Jacek Ingarden",
+                city: "Myślenice",
+                region: "Małopolska",
+                address: "Myślenice k. Krakowa, ul. Zdrojowa 12",
+                phone: "+48 12 272 18 56",
+                hours: "Pn–Pt: 8:00–20:00, Sob: 9:00–14:00",
+                is24h: false,
+                isCommunity: false,
+                specialties: ["Dermatologia", "Interna i Profilaktyka", "Diagnostyka (RTG/USG/MRI)"],
+                features: ["Przyjazny lękliwym psom (Fear Free)", "Parking pod kliniką"],
+                description: "Ogólnopolski ośrodek referencyjny z zakresu dermatologii, alergologii, endokrynologii i rozrodu psów. Słynie z niezwykle dokładnej diagnostyki trudnych przypadków skórnych i hormonalnych."
+            },
+            {
+                id: 106,
+                name: "Klinika Weterynaryjna Niedzielscy",
+                doctor: "dr n. wet. Krzysztof Niedzielski & zespół",
+                city: "Wrocław",
+                region: "Dolny Śląsk",
+                address: "Wrocław (Psie Pole), ul. Bolesława Krzywoustego 105",
+                phone: "+48 71 325 32 54",
+                hours: "Całodobowo 24/7 – szpital i pogotowie",
+                is24h: true,
+                isCommunity: false,
+                specialties: ["Całodobowe 24/7 / Pogotowie", "Chirurgia i Ortopedia", "Kardiologia", "Diagnostyka (RTG/USG/MRI)"],
+                features: ["Dyżur 24/7", "Szpital / OIOM", "Parking pod kliniką"],
+                description: "Nowoczesna wrocławska klinika 24/7 z własną pracownią tomografii komputerowej, oddziałem szpitalnym, chirurgią ortopedyczną oraz specjalistyczną opieką kardiologiczną."
+            },
+            {
+                id: 107,
+                name: "SKVet Klinika Weterynaryjna",
+                doctor: "Zespół lekarzy w podejściu bezstresowym (Fear Free)",
+                city: "Wrocław",
+                region: "Dolny Śląsk",
+                address: "Wrocław (Kępa Mieszczańska), ul. Księcia Witolda 49",
+                phone: "+48 71 757 52 90",
+                hours: "Pn–Pt: 8:00–21:00, Sob–Nd: 9:00–17:00",
+                is24h: false,
+                isCommunity: false,
+                specialties: ["Behawiorystyka / Fear Free", "Stomatologia", "Dermatologia", "Diagnostyka (RTG/USG/MRI)"],
+                features: ["Przyjazny lękliwym psom (Fear Free)", "Parking pod kliniką"],
+                description: "Klinika zaprojektowana z myślą o maksymalnym komforcie psychicznym psów i kotów. Brak pośpiechu, smaczki na każdym kroku, nowoczesna stomatologia z RTG stomatologicznym oraz konsultacje behawioralne."
+            },
+            {
+                id: 108,
+                name: "Klinika Weterynaryjna dr n. wet. Grzegorza Wąsiatycza",
+                doctor: "dr n. wet. Grzegorz Wąsiatycz & zespół specjalistów",
+                city: "Poznań",
+                region: "Wielkopolska",
+                address: "Poznań (Winogrady), ul. Księcia Mieszka I 18",
+                phone: "+48 61 820 05 05",
+                hours: "Całodobowo 24/7 – szpital i pogotowie weterynaryjne",
+                is24h: true,
+                isCommunity: false,
+                specialties: ["Całodobowe 24/7 / Pogotowie", "Chirurgia i Ortopedia", "Okulistyka", "Kardiologia", "Diagnostyka (RTG/USG/MRI)"],
+                features: ["Dyżur 24/7", "Szpital / OIOM", "Parking pod kliniką"],
+                description: "Legendarna poznańska klinika całodobowa z wieloletnią tradycją, oferująca szpital dla zwierząt, zaawansowaną chirurgię, okulistykę, kardiologię oraz pełną diagnostykę laboratoryjną."
+            },
+            {
+                id: 109,
+                name: "Trójmiejska Klinika Weterynaryjna",
+                doctor: "Zespół lekarzy dyżurnych i specjalistów chirurgii",
+                city: "Gdańsk",
+                region: "Pomorze",
+                address: "Gdańsk (Śródmieście), ul. Łąkowa 35/38",
+                phone: "+48 58 301 39 09",
+                hours: "Całodobowo 24/7 – pogotowie weterynaryjne",
+                is24h: true,
+                isCommunity: false,
+                specialties: ["Całodobowe 24/7 / Pogotowie", "Chirurgia i Ortopedia", "Interna i Profilaktyka", "Diagnostyka (RTG/USG/MRI)"],
+                features: ["Dyżur 24/7", "Szpital / OIOM", "Parking pod kliniką"],
+                description: "Kluczowy punkt ratunkowy dla opiekunów psów w Gdańsku i całym Trójmieście – również dla turystów wypoczywających nad Bałtykiem. Całodobowy dyżur chirurgiczny, RTG, USG i szpital."
+            },
+            {
+                id: 110,
+                name: "Klinika Weterynaryjna Redłowo",
+                doctor: "Zespół specjalistów dermatologii, dietetyki i chirurgii",
+                city: "Gdynia",
+                region: "Pomorze",
+                address: "Gdynia (Redłowo), ul. Powstania Styczniowego 22",
+                phone: "+48 58 622 25 24",
+                hours: "Pn–Pt: 8:00–21:00, Sob: 9:00–15:00",
+                is24h: false,
+                isCommunity: false,
+                specialties: ["Dermatologia", "Chirurgia i Ortopedia", "Interna i Profilaktyka", "Diagnostyka (RTG/USG/MRI)"],
+                features: ["Przyjazny lękliwym psom (Fear Free)", "Parking pod kliniką"],
+                description: "Ceniona gdyńska klinika położona blisko nadmorskich terenów spacerowych i Klifu Orłowskiego. Bardzo empatyczne podejście do pacjentów, świetna diagnostyka USG oraz dietetyka kliniczna."
+            },
+            {
+                id: 111,
+                name: "Klinika Weterynaryjna Braci Mniejszych",
+                doctor: "Zespół lekarzy dyżurnych 24/7 i chirurgów",
+                city: "Łódź",
+                region: "Łódzkie",
+                address: "Łódź (Polesie), ul. Marcina Kasprzaka 62",
+                phone: "+48 42 651 39 11",
+                hours: "Całodobowo 24/7 – szpital i ostry dyżur",
+                is24h: true,
+                isCommunity: false,
+                specialties: ["Całodobowe 24/7 / Pogotowie", "Chirurgia i Ortopedia", "Stomatologia", "Interna i Profilaktyka"],
+                features: ["Dyżur 24/7", "Szpital / OIOM", "Parking pod kliniką"],
+                description: "Sprawdzona łódzka klinika całodobowa oferująca natychmiastową pomoc w nagłych wypadkach, hospitalizację, zabiegi chirurgiczne oraz kompleksową profilaktykę i stomatologię."
+            },
+            {
+                id: 112,
+                name: "Klinika Weterynaryjna Rex",
+                doctor: "Zespół specjalistów okulistyki, kardiologii i ortopedii",
+                city: "Szczecin",
+                region: "Zachodniopomorskie",
+                address: "Szczecin, ul. Stanisława Żółkiewskiego 14",
+                phone: "+48 91 484 22 44",
+                hours: "Całodobowo 24/7 – ostry dyżur weterynaryjny",
+                is24h: true,
+                isCommunity: false,
+                specialties: ["Całodobowe 24/7 / Pogotowie", "Okulistyka", "Kardiologia", "Chirurgia i Ortopedia"],
+                features: ["Dyżur 24/7", "Szpital / OIOM", "Parking pod kliniką"],
+                description: "Najważniejszy całodobowy ośrodek weterynaryjny w Szczecinie i regionie zachodniopomorskim. Pełne zaplecze diagnostyczne, szpitalne i chirurgiczne przez 365 dni w roku."
+            },
+            {
+                id: 113,
+                name: "Przychodnia Weterynaryjna Cztery Łapy",
+                doctor: "lek. wet. Piotr Nowakowski & zespół",
+                city: "Białystok",
+                region: "Podlasie",
+                address: "Białystok, ul. Wesoła 18",
+                phone: "+48 85 742 15 80",
+                hours: "Pn–Pt: 8:00–20:00, Sob: 9:00–14:00",
+                is24h: false,
+                isCommunity: false,
+                specialties: ["Interna i Profilaktyka", "Diagnostyka (RTG/USG/MRI)", "Chirurgia i Ortopedia"],
+                features: ["Przyjazny lękliwym psom (Fear Free)", "Parking pod kliniką"],
+                description: "Przyjazna przychodnia w Białymstoku ceniona za indywidualne podejście do każdego pacjenta, cierpliwość wobec psów po przejściach oraz dokładną diagnostykę USG i laboratoryjną."
+            },
+            {
+                id: 114,
+                name: "Przychodnia Weterynaryjna Amivet",
+                doctor: "Zespół lekarzy w nurcie Fear Free (Tychy / Katowice)",
+                city: "Tychy",
+                region: "Śląsk",
+                address: "Tychy, ul. Edukacji 48",
+                phone: "+48 32 227 55 12",
+                hours: "Pn–Pt: 8:00–20:00, Sob: 9:00–14:00",
+                is24h: false,
+                isCommunity: false,
+                specialties: ["Interna i Profilaktyka", "Chirurgia i Ortopedia", "Stomatologia", "Behawiorystyka / Fear Free"],
+                features: ["Przyjazny lękliwym psom (Fear Free)", "Parking pod kliniką"],
+                description: "Nowoczesna przychodnia w Tychach słynąca z niezwykle ciepłego, bezstresowego podejścia do psów lękliwych. Specjalizuje się w internie, profilaktyce, stomatologii oraz chirurgii tkanek miękkich."
+            }
+        ];
+
+        // =========================================================================
+        // 2. STAN APLIKACJI (LocalStorage + Filtry)
+        // =========================================================================
+        let places = JSON.parse(localStorage.getItem('lapa_places_v1')) || initialPlaces;
+        let vets = JSON.parse(localStorage.getItem('lapa_vets_v1')) || initialVets;
+        let favorites = JSON.parse(localStorage.getItem('lapa_favorites_v1')) || [1, 2];
+        let vetFavorites = JSON.parse(localStorage.getItem('lapa_vet_favorites_v1')) || [101]; // Domyślnie 1 awaryjny kontakt 24/7
+        
+        let state = {
+            activeMode: 'places', // 'places' | 'vets'
+            searchQuery: '',
+            category: 'all',
+            region: 'all',
+            amenities: [],
+            vetSpec: 'all',
+            vetFeatures: []
+        };
+
+        // =========================================================================
+        // 3. FUNKCJE ZAPISU, PRZEŁĄCZANIA TRYBÓW I RENDEROWANIA
+        // =========================================================================
+        function savePlacesToStorage() {
+            localStorage.setItem('lapa_places_v1', JSON.stringify(places));
+            document.getElementById('places-badge-count').textContent = places.length;
+        }
+
+        function saveVetsToStorage() {
+            localStorage.setItem('lapa_vets_v1', JSON.stringify(vets));
+            document.getElementById('vets-badge-count').textContent = vets.length;
+        }
+
+        function saveFavoritesToStorage() {
+            localStorage.setItem('lapa_favorites_v1', JSON.stringify(favorites));
+            localStorage.setItem('lapa_vet_favorites_v1', JSON.stringify(vetFavorites));
+            updateFavoritesBadge();
+            renderPlanDrawer();
+        }
+
+        function updateFavoritesBadge() {
+            const countEl = document.getElementById('favorites-count');
+            if (countEl) {
+                countEl.textContent = favorites.length + vetFavorites.length;
+            }
+        }
+
+        function switchMode(mode, shouldScroll = false) {
+            state.activeMode = mode;
+            const isPlaces = mode === 'places';
+
+            // 1. Nawigacja górna
+            const navPlaces = document.getElementById('nav-places-btn');
+            const navVets = document.getElementById('nav-vets-btn');
+            const navAddLabel = document.getElementById('nav-add-label');
+
+            if (isPlaces) {
+                navPlaces.className = "text-terracotta-600 font-bold transition-colors flex items-center gap-1.5";
+                navVets.className = "hover:text-terracotta-600 transition-colors flex items-center gap-1.5";
+                navAddLabel.textContent = "Zgłoś miejsce";
+            } else {
+                navVets.className = "text-sage-600 font-bold transition-colors flex items-center gap-1.5";
+                navPlaces.className = "hover:text-terracotta-600 transition-colors flex items-center gap-1.5";
+                navAddLabel.textContent = "Dodaj weterynarza";
+            }
+
+            // 2. Zakładki w Hero
+            const heroPlaces = document.getElementById('hero-tab-places');
+            const heroVets = document.getElementById('hero-tab-vets');
+            const searchInput = document.getElementById('search-input');
+
+            if (isPlaces) {
+                heroPlaces.className = "flex-1 sm:flex-initial px-4 py-1.5 rounded-xl text-xs font-bold bg-bark-900 text-white transition-all flex items-center justify-center gap-1.5";
+                heroVets.className = "flex-1 sm:flex-initial px-4 py-1.5 rounded-xl text-xs font-bold bg-cream-100 text-bark-800 hover:bg-cream-200 transition-all flex items-center justify-center gap-1.5";
+                searchInput.placeholder = "Szukaj miasta, plaży, szlaku lub kawiarni...";
+            } else {
+                heroVets.className = "flex-1 sm:flex-initial px-4 py-1.5 rounded-xl text-xs font-bold bg-sage-600 text-white transition-all flex items-center justify-center gap-1.5";
+                heroPlaces.className = "flex-1 sm:flex-initial px-4 py-1.5 rounded-xl text-xs font-bold bg-cream-100 text-bark-800 hover:bg-cream-200 transition-all flex items-center justify-center gap-1.5";
+                searchInput.placeholder = "Szukaj kliniki, nazwiska lekarza, miasta lub specjalizacji...";
+            }
+
+            // 3. Główne zakładki sekcji
+            const mainPlaces = document.getElementById('main-tab-places');
+            const mainVets = document.getElementById('main-tab-vets');
+
+            if (isPlaces) {
+                mainPlaces.className = "px-5 py-3.5 rounded-2xl text-sm font-bold transition-all bg-bark-900 text-white shadow-md flex items-center justify-center gap-2.5";
+                mainVets.className = "px-5 py-3.5 rounded-2xl text-sm font-bold transition-all bg-transparent text-bark-800 hover:bg-white/70 flex items-center justify-center gap-2.5";
+            } else {
+                mainVets.className = "px-5 py-3.5 rounded-2xl text-sm font-bold transition-all bg-sage-600 text-white shadow-md flex items-center justify-center gap-2.5";
+                mainPlaces.className = "px-5 py-3.5 rounded-2xl text-sm font-bold transition-all bg-transparent text-bark-800 hover:bg-white/70 flex items-center justify-center gap-2.5";
+            }
+
+            // 4. Nagłówki, filtry i siatki
+            document.getElementById('places-filters-wrapper').classList.toggle('hidden', !isPlaces);
+            document.getElementById('vets-filters-wrapper').classList.toggle('hidden', isPlaces);
+            
+            const placesGrid = document.getElementById('places-grid');
+            const vetsGrid = document.getElementById('vets-grid');
+
+            if (isPlaces) {
+                placesGrid.classList.remove('hidden');
+                vetsGrid.classList.add('hidden');
+                vetsGrid.classList.remove('grid');
+                document.getElementById('section-eyebrow').textContent = "Katalog miejscówek";
+                document.getElementById('section-eyebrow').className = "text-terracotta-600 font-bold text-xs uppercase tracking-wider";
+                document.getElementById('section-heading').textContent = "Gdzie zabierzesz dziś swojego pupila?";
+                renderPlaces();
+            } else {
+                placesGrid.classList.add('hidden');
+                vetsGrid.classList.remove('hidden');
+                vetsGrid.classList.add('grid');
+                document.getElementById('section-eyebrow').textContent = "Opieka i pogotowie 24/7";
+                document.getElementById('section-eyebrow').className = "text-sage-600 font-bold text-xs uppercase tracking-wider";
+                document.getElementById('section-heading').textContent = "Sprawdzone gabinety i kliniki weterynaryjne";
+                renderVets();
+            }
+
+            if (shouldScroll) {
+                scrollToExplore();
+            }
+        }
+
+        function handleHeaderAddClick() {
+            if (state.activeMode === 'vets') {
+                openAddVetModal();
+            } else {
+                openAddModal();
+            }
+        }
+
+        function getFilteredPlaces() {
+            return places.filter(place => {
+                const q = state.searchQuery.toLowerCase().trim();
+                const matchesSearch = !q || 
+                    place.name.toLowerCase().includes(q) ||
+                    place.address.toLowerCase().includes(q) ||
+                    place.region.toLowerCase().includes(q) ||
+                    place.description.toLowerCase().includes(q);
+
+                const matchesCategory = state.category === 'all' || place.category === state.category;
+                const matchesRegion = state.region === 'all' || place.region === state.region;
+                const matchesAmenities = state.amenities.every(am => place.amenities.includes(am));
+
+                return matchesSearch && matchesCategory && matchesRegion && matchesAmenities;
+            });
+        }
+
+        function getFilteredVets() {
+            return vets.filter(vet => {
+                const q = state.searchQuery.toLowerCase().trim();
+                const matchesSearch = !q ||
+                    vet.name.toLowerCase().includes(q) ||
+                    vet.doctor.toLowerCase().includes(q) ||
+                    vet.city.toLowerCase().includes(q) ||
+                    vet.address.toLowerCase().includes(q) ||
+                    vet.region.toLowerCase().includes(q) ||
+                    vet.specialties.some(s => s.toLowerCase().includes(q)) ||
+                    vet.description.toLowerCase().includes(q);
+
+                const matchesRegion = state.region === 'all' || vet.region === state.region;
+                const matchesSpec = state.vetSpec === 'all' || vet.specialties.includes(state.vetSpec);
+                const matchesFeatures = state.vetFeatures.every(f => vet.features.includes(f));
+
+                return matchesSearch && matchesRegion && matchesSpec && matchesFeatures;
+            });
+        }
+
+        function renderPlaces() {
+            const grid = document.getElementById('places-grid');
+            const emptyState = document.getElementById('empty-state');
+            const counter = document.getElementById('results-counter');
+            const resetBtn = document.getElementById('reset-filters-btn');
+
+            const filtered = getFilteredPlaces();
+
+            counter.textContent = `Pokazuję ${filtered.length} ${getPolishPlacesWord(filtered.length)}`;
+            const isFiltered = state.searchQuery !== '' || state.category !== 'all' || state.region !== 'all' || state.amenities.length > 0;
+            resetBtn.classList.toggle('hidden', !isFiltered);
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                document.getElementById('empty-title').textContent = "Nie znaleźliśmy takiego miejsca";
+                document.getElementById('empty-desc').textContent = "Spróbuj zmienić kryteria wyszukiwania albo dodaj to miejsce do naszej bazy, jeśli znasz świetną miejscówkę!";
+                const addBtn = document.getElementById('empty-add-btn');
+                addBtn.textContent = "+ Zgłoś nowe miejsce";
+                addBtn.onclick = openAddModal;
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+
+            grid.innerHTML = filtered.map(place => {
+                const isFav = favorites.includes(place.id);
+                const fallbackUrl = `https://placehold.co/800x600/E2EAE2/374D3B?text=${encodeURIComponent(place.name)}`;
+
+                return `
+                <article class="group bg-white rounded-[1.75rem] border border-cream-200 overflow-hidden shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                    <!-- Zdjęcie -->
+                    <div class="relative h-56 bg-cream-200 overflow-hidden cursor-pointer" onclick="openPlaceModal(${place.id})">
+                        <img 
+                            src="${place.image}" 
+                            alt="${place.name}" 
+                            loading="lazy"
+                            onerror="this.src='${fallbackUrl}'"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        >
+                        <div class="absolute inset-0 bg-gradient-to-t from-bark-900/50 via-transparent to-transparent opacity-70"></div>
+                        
+                        <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-white/95 backdrop-blur-xs text-bark-900 text-xs font-bold shadow-xs">
+                            ${place.category}
+                        </span>
+
+                        <button 
+                            onclick="event.stopPropagation(); toggleFavorite(${place.id})" 
+                            class="absolute top-3.5 right-3.5 w-10 h-10 rounded-full bg-white/95 hover:bg-white flex items-center justify-center shadow-md transition-transform active:scale-90"
+                            title="${isFav ? 'Usuń z Psiego Planu' : 'Dodaj do Psiego Planu'}"
+                        >
+                            <i data-lucide="heart" class="w-5 h-5 ${isFav ? 'fill-terracotta-500 text-terracotta-500' : 'text-bark-800'}"></i>
+                        </button>
+
+                        <div class="absolute bottom-3 left-3.5 right-3.5 flex items-center justify-between text-white text-xs font-semibold">
+                            <span class="flex items-center gap-1 bg-bark-900/65 backdrop-blur-xs px-2.5 py-1 rounded-lg">
+                                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-terracotta-400"></i>
+                                ${place.region}
+                            </span>
+                            <span class="flex items-center gap-1 bg-bark-900/65 backdrop-blur-xs px-2.5 py-1 rounded-lg text-mustard-400 font-bold">
+                                🐾 ${place.rating} <span class="text-white/75 font-normal">(${place.reviewsCount})</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Treść karty -->
+                    <div class="p-6 flex-1 flex flex-col">
+                        <h3 onclick="openPlaceModal(${place.id})" class="font-serif text-xl font-bold text-bark-900 group-hover:text-terracotta-600 transition-colors cursor-pointer leading-snug mb-1.5">
+                            ${place.name}
+                        </h3>
+                        
+                        <p class="text-xs font-medium text-bark-800/60 mb-3 line-clamp-1">
+                            ${place.address}
+                        </p>
+
+                        <p class="text-sm text-bark-800/80 line-clamp-3 mb-5 leading-relaxed flex-1">
+                            ${place.description}
+                        </p>
+
+                        <div class="flex flex-wrap gap-1.5 mb-5">
+                            ${place.amenities.map(am => `
+                                <span class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-sage-50 text-sage-700 border border-sage-500/15">
+                                    ${getAmenityEmoji(am)} ${am}
+                                </span>
+                            `).join('')}
+                        </div>
+
+                        <button onclick="openPlaceModal(${place.id})" class="w-full py-3 px-4 rounded-xl bg-cream-100 group-hover:bg-terracotta-500 text-bark-900 group-hover:text-white text-xs font-bold transition-colors flex items-center justify-center gap-2">
+                            <span>Zobacz zasady i szczegóły</span>
+                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </article>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        function renderVets() {
+            const grid = document.getElementById('vets-grid');
+            const emptyState = document.getElementById('empty-state');
+            const counter = document.getElementById('results-counter');
+            const resetBtn = document.getElementById('reset-filters-btn');
+
+            const filtered = getFilteredVets();
+
+            counter.textContent = `Pokazuję ${filtered.length} ${getPolishVetsWord(filtered.length)}`;
+            const isFiltered = state.searchQuery !== '' || state.vetSpec !== 'all' || state.region !== 'all' || state.vetFeatures.length > 0;
+            resetBtn.classList.toggle('hidden', !isFiltered);
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                document.getElementById('empty-title').textContent = "Nie znaleźliśmy takiego gabinetu";
+                document.getElementById('empty-desc').textContent = "Zmień filtry wyszukiwania albo poleć znanego Ci lekarza weterynarii, dodając go do naszej bazy!";
+                const addBtn = document.getElementById('empty-add-btn');
+                addBtn.textContent = "+ Dodaj znanego weterynarza";
+                addBtn.onclick = openAddVetModal;
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+
+            grid.innerHTML = filtered.map(vet => {
+                const isFav = vetFavorites.includes(vet.id);
+                const cleanTel = vet.phone.replace(/\s+/g, '');
+
+                return `
+                <article class="group bg-white rounded-[1.75rem] border ${vet.is24h ? 'border-terracotta-500/30' : 'border-cream-200'} overflow-hidden shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                    <!-- Górny pasek karty weterynaryjnej -->
+                    <div class="p-6 pb-4 bg-gradient-to-br ${vet.is24h ? 'from-terracotta-50/90 via-cream-50 to-white' : 'from-sage-50/90 via-cream-50 to-white'} border-b border-cream-200/70">
+                        <div class="flex items-start justify-between gap-3 mb-3">
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                ${vet.is24h ? `
+                                    <span class="px-2.5 py-1 rounded-lg bg-terracotta-500 text-white text-[11px] font-extrabold tracking-wide flex items-center gap-1 shadow-xs">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
+                                        DYŻUR 24/7
+                                    </span>
+                                ` : `
+                                    <span class="px-2.5 py-1 rounded-lg bg-sage-100 text-sage-700 text-[11px] font-bold">
+                                        🩺 Przychodnia
+                                    </span>
+                                `}
+                                <span class="px-2.5 py-1 rounded-lg bg-white border border-cream-200 text-bark-800 text-[11px] font-semibold">
+                                    ${vet.city}
+                                </span>
+                                ${vet.isCommunity ? `
+                                    <span class="px-2.5 py-1 rounded-lg bg-mustard-400/35 text-bark-900 text-[11px] font-extrabold">
+                                        ⭐ Polecany przez społeczność
+                                    </span>
+                                ` : ''}
+                            </div>
+
+                            <!-- Przycisk zapisu do kontaktów ICE -->
+                            <button 
+                                onclick="toggleVetFavorite(${vet.id})" 
+                                class="w-9 h-9 rounded-full bg-white border border-cream-200 hover:border-terracotta-500 flex items-center justify-center shadow-xs transition-transform active:scale-90 shrink-0"
+                                title="${isFav ? 'Usuń z kontaktów ICE' : 'Zapisz jako kontakt ICE w Psim Planie'}"
+                            >
+                                <i data-lucide="heart" class="w-4 h-4 ${isFav ? 'fill-terracotta-500 text-terracotta-500' : 'text-bark-800'}"></i>
+                            </button>
+                        </div>
+
+                        <h3 onclick="openVetModal(${vet.id})" class="font-serif text-xl font-bold text-bark-900 group-hover:text-sage-700 transition-colors cursor-pointer leading-snug mb-1.5">
+                            ${vet.name}
+                        </h3>
+
+                        <p class="text-xs font-bold text-sage-700 flex items-center gap-1.5">
+                            <i data-lucide="user-check" class="w-3.5 h-3.5 shrink-0"></i>
+                            <span class="line-clamp-1">${vet.doctor}</span>
+                        </p>
+                    </div>
+
+                    <!-- Treść karty -->
+                    <div class="p-6 pt-4 flex-1 flex flex-col">
+                        <!-- Adres, telefon i godziny -->
+                        <div class="space-y-2 mb-4 text-xs">
+                            <div class="flex items-start gap-2 text-bark-800/80">
+                                <i data-lucide="map-pin" class="w-4 h-4 text-terracotta-500 shrink-0 mt-0.5"></i>
+                                <span class="font-medium">${vet.address}</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="phone" class="w-4 h-4 text-sage-600 shrink-0"></i>
+                                <a href="tel:${cleanTel}" class="font-extrabold text-bark-900 hover:text-terracotta-600 underline decoration-cream-300 underline-offset-2">
+                                    ${vet.phone}
+                                </a>
+                            </div>
+                            <div class="flex items-start gap-2 text-bark-800/70">
+                                <i data-lucide="clock" class="w-4 h-4 text-bark-800/50 shrink-0 mt-0.5"></i>
+                                <span>${vet.hours}</span>
+                            </div>
+                        </div>
+
+                        <!-- Opis -->
+                        <p class="text-sm text-bark-800/80 line-clamp-3 mb-4 leading-relaxed flex-1">
+                            ${vet.description}
+                        </p>
+
+                        <!-- Specjalizacje -->
+                        <div class="flex flex-wrap gap-1.5 mb-5">
+                            ${vet.specialties.slice(0, 4).map(spec => `
+                                <span class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-cream-100 text-bark-800 border border-cream-200">
+                                    ${spec}
+                                </span>
+                            `).join('')}
+                        </div>
+
+                        <!-- Przyciski akcji -->
+                        <div class="grid grid-cols-2 gap-2">
+                            <button onclick="openVetModal(${vet.id})" class="py-2.5 px-3 rounded-xl bg-sage-50 hover:bg-sage-600 text-sage-700 hover:text-white text-xs font-bold transition-colors flex items-center justify-center gap-1.5 border border-sage-500/20">
+                                <span>Szczegóły i dojazd</span>
+                            </button>
+                            <button onclick="toggleVetFavorite(${vet.id})" class="py-2.5 px-3 rounded-xl ${isFav ? 'bg-terracotta-50 text-terracotta-700 border border-terracotta-500/30' : 'bg-cream-100 hover:bg-bark-900 text-bark-900 hover:text-white'} text-xs font-bold transition-colors flex items-center justify-center gap-1.5">
+                                <i data-lucide="${isFav ? 'check' : 'plus'}" class="w-3.5 h-3.5"></i>
+                                <span>${isFav ? 'W Psim Planie' : 'Zapisz ICE'}</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        function getAmenityEmoji(amenity) {
+            if (amenity.includes('Woda')) return '🥣';
+            if (amenity.includes('Bez smyczy')) return '🐕';
+            if (amenity.includes('Darmowy')) return '🎟️';
+            if (amenity.includes('Psie menu')) return '🦴';
+            return '🐾';
+        }
+
+        function getPolishPlacesWord(count) {
+            if (count === 1) return 'miejsce';
+            if (count >= 2 && count <= 4) return 'miejsca';
+            return 'miejsc';
+        }
+
+        function getPolishVetsWord(count) {
+            if (count === 1) return 'gabinet';
+            if (count >= 2 && count <= 4) return 'gabinety';
+            return 'gabinetów';
+        }
+
+        // =========================================================================
+        // 4. OBSŁUGA FILTRÓW I WYSZUKIWANIA
+        // =========================================================================
+        document.getElementById('search-input').addEventListener('input', (e) => {
+            state.searchQuery = e.target.value;
+            state.activeMode === 'places' ? renderPlaces() : renderVets();
+        });
+
+        document.getElementById('region-select').addEventListener('change', (e) => {
+            state.region = e.target.value;
+            state.activeMode === 'places' ? renderPlaces() : renderVets();
+        });
+
+        // Przyciski kategorii miejsc
+        document.querySelectorAll('.cat-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.cat-btn').forEach(b => {
+                    b.classList.remove('bg-bark-900', 'text-white', 'shadow-sm');
+                    b.classList.add('bg-white', 'text-bark-800', 'border', 'border-cream-200');
+                });
+                btn.classList.remove('bg-white', 'text-bark-800', 'border', 'border-cream-200');
+                btn.classList.add('bg-bark-900', 'text-white', 'shadow-sm');
+
+                state.category = btn.dataset.category;
+                renderPlaces();
+            });
+        });
+
+        // Przyciski udogodnień miejsc (multi-select)
+        document.querySelectorAll('.amenity-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const amenity = btn.dataset.amenity;
+                if (state.amenities.includes(amenity)) {
+                    state.amenities = state.amenities.filter(a => a !== amenity);
+                    btn.classList.remove('bg-sage-600', 'text-white', 'border-sage-600');
+                    btn.classList.add('bg-white', 'text-bark-800', 'border-cream-200');
+                } else {
+                    state.amenities.push(amenity);
+                    btn.classList.remove('bg-white', 'text-bark-800', 'border-cream-200');
+                    btn.classList.add('bg-sage-600', 'text-white', 'border-sage-600');
+                }
+                renderPlaces();
+            });
+        });
+
+        // Przyciski specjalizacji weterynarzy
+        document.querySelectorAll('.vet-spec-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.vet-spec-btn').forEach(b => {
+                    b.classList.remove('bg-sage-600', 'text-white', 'shadow-sm');
+                    b.classList.add('bg-white', 'text-bark-800', 'border', 'border-cream-200');
+                });
+                btn.classList.remove('bg-white', 'text-bark-800', 'border', 'border-cream-200');
+                btn.classList.add('bg-sage-600', 'text-white', 'shadow-sm');
+
+                state.vetSpec = btn.dataset.spec;
+                renderVets();
+            });
+        });
+
+        // Szybkie filtry (chipsy) weterynarzy
+        document.querySelectorAll('.vet-feature-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const feat = btn.dataset.vetFeature;
+                if (state.vetFeatures.includes(feat)) {
+                    state.vetFeatures = state.vetFeatures.filter(f => f !== feat);
+                    btn.classList.remove('bg-sage-600', 'text-white', 'border-sage-600');
+                    btn.classList.add('bg-white', 'text-bark-800', 'border-cream-200');
+                } else {
+                    state.vetFeatures.push(feat);
+                    btn.classList.remove('bg-white', 'text-bark-800', 'border-cream-200');
+                    btn.classList.add('bg-sage-600', 'text-white', 'border-sage-600');
+                }
+                renderVets();
+            });
+        });
+
+        function resetAllFilters() {
+            state.searchQuery = '';
+            state.category = 'all';
+            state.region = 'all';
+            state.amenities = [];
+            state.vetSpec = 'all';
+            state.vetFeatures = [];
+
+            document.getElementById('search-input').value = '';
+            document.getElementById('region-select').value = 'all';
+
+            document.querySelectorAll('.cat-btn').forEach(b => {
+                if (b.dataset.category === 'all') {
+                    b.classList.add('bg-bark-900', 'text-white', 'shadow-sm');
+                    b.classList.remove('bg-white', 'text-bark-800', 'border', 'border-cream-200');
+                } else {
+                    b.classList.remove('bg-bark-900', 'text-white', 'shadow-sm');
+                    b.classList.add('bg-white', 'text-bark-800', 'border', 'border-cream-200');
+                }
+            });
+
+            document.querySelectorAll('.amenity-btn').forEach(b => {
+                b.classList.remove('bg-sage-600', 'text-white', 'border-sage-600');
+                b.classList.add('bg-white', 'text-bark-800', 'border-cream-200');
+            });
+
+            document.querySelectorAll('.vet-spec-btn').forEach(b => {
+                if (b.dataset.spec === 'all') {
+                    b.classList.add('bg-sage-600', 'text-white', 'shadow-sm');
+                    b.classList.remove('bg-white', 'text-bark-800', 'border', 'border-cream-200');
+                } else {
+                    b.classList.remove('bg-sage-600', 'text-white', 'shadow-sm');
+                    b.classList.add('bg-white', 'text-bark-800', 'border', 'border-cream-200');
+                }
+            });
+
+            document.querySelectorAll('.vet-feature-btn').forEach(b => {
+                b.classList.remove('bg-sage-600', 'text-white', 'border-sage-600');
+                b.classList.add('bg-white', 'text-bark-800', 'border-cream-200');
+            });
+
+            state.activeMode === 'places' ? renderPlaces() : renderVets();
+        }
+
+        function scrollToExplore() {
+            document.getElementById('odkrywaj').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // =========================================================================
+        // 5. MODAL SZCZEGÓŁÓW MIEJSCA
+        // =========================================================================
+        function openPlaceModal(id) {
+            const place = places.find(p => p.id === id);
+            if (!place) return;
+
+            const modal = document.getElementById('place-modal');
+            const img = document.getElementById('modal-img');
+            img.src = place.image;
+            img.onerror = () => {
+                img.src = `https://placehold.co/800x600/D96B43/FFFFFF?text=${encodeURIComponent(place.name)}`;
+            };
+
+            document.getElementById('modal-category').textContent = place.category;
+            document.getElementById('modal-region').textContent = place.region;
+            document.getElementById('modal-rating').textContent = `🐾 ${place.rating} / 5.0 (${place.reviewsCount} opinii psiarzy)`;
+            document.getElementById('modal-title').textContent = place.name;
+            document.getElementById('modal-address').textContent = place.address;
+            document.getElementById('modal-description').textContent = place.description;
+            document.getElementById('modal-rules').textContent = place.rules;
+            document.getElementById('modal-tip').textContent = place.tip || 'Pamiętaj o zabraniu świeżej wody i woreczków na spacer!';
+
+            document.getElementById('modal-amenities').innerHTML = place.amenities.map(am => `
+                <span class="px-3 py-1.5 rounded-xl bg-sage-100 text-sage-700 text-xs font-bold">
+                    ${getAmenityEmoji(am)} ${am}
+                </span>
+            `).join('');
+
+            updateModalFavButton(place.id);
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+            lucide.createIcons();
+        }
+
+        function updateModalFavButton(placeId) {
+            const favBtn = document.getElementById('modal-fav-btn');
+            const isFav = favorites.includes(placeId);
+
+            if (isFav) {
+                favBtn.className = "flex-1 sm:flex-initial px-6 py-3 rounded-xl bg-sage-600 hover:bg-sage-700 text-white text-sm font-bold transition-all shadow-md flex items-center justify-center gap-2";
+                favBtn.innerHTML = `<i data-lucide="check" class="w-4 h-4"></i><span>Zapisano w Psim Planie</span>`;
+            } else {
+                favBtn.className = "flex-1 sm:flex-initial px-6 py-3 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-sm font-bold transition-all shadow-md flex items-center justify-center gap-2";
+                favBtn.innerHTML = `<i data-lucide="heart" class="w-4 h-4"></i><span>Dodaj do Psiego Planu</span>`;
+            }
+
+            favBtn.onclick = () => {
+                toggleFavorite(placeId);
+                updateModalFavButton(placeId);
+                lucide.createIcons();
+            };
+        }
+
+        function closePlaceModal() {
+            const modal = document.getElementById('place-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        // =========================================================================
+        // 5B. MODAL SZCZEGÓŁÓW GABINETU WETERYNARYJNEGO
+        // =========================================================================
+        function openVetModal(id) {
+            const vet = vets.find(v => v.id === id);
+            if (!vet) return;
+
+            const modal = document.getElementById('vet-modal');
+            document.getElementById('vet-modal-24h').classList.toggle('hidden', !vet.is24h);
+            document.getElementById('vet-modal-community').classList.toggle('hidden', !vet.isCommunity);
+            document.getElementById('vet-modal-region').textContent = `${vet.city} • ${vet.region}`;
+            document.getElementById('vet-modal-name').textContent = vet.name;
+            document.querySelector('#vet-modal-doctor span').textContent = vet.doctor;
+            document.getElementById('vet-modal-address').textContent = vet.address;
+
+            const cleanTel = vet.phone.replace(/\s+/g, '');
+            const phoneLink = document.getElementById('vet-modal-phone');
+            phoneLink.textContent = vet.phone;
+            phoneLink.href = `tel:${cleanTel}`;
+
+            document.getElementById('vet-modal-call-cta').href = `tel:${cleanTel}`;
+            document.getElementById('vet-modal-hours').textContent = vet.hours;
+            document.getElementById('vet-modal-desc').textContent = vet.description;
+
+            document.getElementById('vet-modal-specs').innerHTML = vet.specialties.map(s => `
+                <span class="px-3 py-1.5 rounded-xl bg-cream-100 text-bark-900 border border-cream-200 text-xs font-bold">
+                    ${s}
+                </span>
+            `).join('');
+
+            document.getElementById('vet-modal-features').innerHTML = vet.features.map(f => `
+                <span class="px-3 py-1.5 rounded-xl bg-sage-100 text-sage-700 text-xs font-bold">
+                    ✓ ${f}
+                </span>
+            `).join('');
+
+            updateVetModalFavButton(vet.id);
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+            lucide.createIcons();
+        }
+
+        function updateVetModalFavButton(vetId) {
+            const favBtn = document.getElementById('vet-modal-fav-btn');
+            const isFav = vetFavorites.includes(vetId);
+
+            if (isFav) {
+                favBtn.className = "flex-1 sm:flex-initial px-6 py-3 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-sm font-bold transition-all shadow-md flex items-center justify-center gap-2";
+                favBtn.innerHTML = `<i data-lucide="check" class="w-4 h-4"></i><span>Zapisano w kontaktach ICE</span>`;
+            } else {
+                favBtn.className = "flex-1 sm:flex-initial px-6 py-3 rounded-xl bg-sage-600 hover:bg-sage-700 text-white text-sm font-bold transition-all shadow-md flex items-center justify-center gap-2";
+                favBtn.innerHTML = `<i data-lucide="heart" class="w-4 h-4"></i><span>Zapisz w Moim Psim Planie</span>`;
+            }
+
+            favBtn.onclick = () => {
+                toggleVetFavorite(vetId);
+                updateVetModalFavButton(vetId);
+                lucide.createIcons();
+            };
+        }
+
+        function closeVetModal() {
+            const modal = document.getElementById('vet-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        // =========================================================================
+        // 6. ULUBIONE / MÓJ PSI PLAN (DRAWER: MIEJSCA + WETERYNARZE ICE)
+        // =========================================================================
+        function toggleFavorite(id) {
+            const place = places.find(p => p.id === id);
+            if (!place) return;
+
+            if (favorites.includes(id)) {
+                favorites = favorites.filter(favId => favId !== id);
+                showToast(`Usunięto "${place.name}" z Psiego Planu`, 'neutral');
+            } else {
+                favorites.push(id);
+                showToast(`Dodano "${place.name}" do Psiego Planu! 🐾`, 'success');
+            }
+
+            saveFavoritesToStorage();
+            renderPlaces();
+        }
+
+        function toggleVetFavorite(id) {
+            const vet = vets.find(v => v.id === id);
+            if (!vet) return;
+
+            if (vetFavorites.includes(id)) {
+                vetFavorites = vetFavorites.filter(favId => favId !== id);
+                showToast(`Usunięto "${vet.name}" z kontaktów ICE`, 'neutral');
+            } else {
+                vetFavorites.push(id);
+                showToast(`Zapisano "${vet.name}" w kontaktach ICE! 🩺`, 'success');
+            }
+
+            saveFavoritesToStorage();
+            renderVets();
+        }
+
+        function togglePlanDrawer() {
+            const drawer = document.getElementById('plan-drawer');
+            const backdrop = document.getElementById('plan-drawer-backdrop');
+            const isOpen = !drawer.classList.contains('translate-x-full');
+
+            if (isOpen) {
+                drawer.classList.add('translate-x-full');
+                backdrop.classList.add('hidden');
+                document.body.style.overflow = '';
+            } else {
+                renderPlanDrawer();
+                drawer.classList.remove('translate-x-full');
+                backdrop.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function renderPlanDrawer() {
+            const container = document.getElementById('plan-items-container');
+            const favPlaces = places.filter(p => favorites.includes(p.id));
+            const favVets = vets.filter(v => vetFavorites.includes(v.id));
+
+            if (favPlaces.length === 0 && favVets.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 px-4">
+                        <div class="w-14 h-14 rounded-full bg-cream-100 text-terracotta-500 flex items-center justify-center mx-auto mb-3">
+                            <i data-lucide="heart" class="w-7 h-7"></i>
+                        </div>
+                        <h4 class="font-serif text-lg font-bold text-bark-900 mb-1">Twój Psi Plan jest pusty</h4>
+                        <p class="text-xs text-bark-800/70 leading-relaxed">
+                            Zapisz ulubione miejsca na wyjazd oraz awaryjne kontakty do klinik weterynaryjnych (ICE), aby mieć je zawsze pod ręką!
+                        </p>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            let html = '';
+
+            // SEKCJA 1: ZAPISANI WETERYNARZE (KONTAKTY ICE)
+            html += `
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <h4 class="text-xs font-extrabold uppercase tracking-wider text-sage-700 flex items-center gap-1.5">
+                            <i data-lucide="stethoscope" class="w-4 h-4"></i>
+                            <span>Zapisani weterynarze (ICE / Kontakty)</span>
+                        </h4>
+                        <span class="text-xs font-bold bg-sage-100 text-sage-700 px-2 py-0.5 rounded-full">${favVets.length}</span>
+                    </div>
+                    ${favVets.length === 0 ? `
+                        <p class="text-xs text-bark-800/60 bg-white p-3.5 rounded-2xl border border-cream-200">
+                            Brak zapisanych gabinetów. Dodaj klinikę 24/7 w miejscu docelowym podróży!
+                        </p>
+                    ` : `
+                        <div class="space-y-2.5">
+                            ${favVets.map(v => {
+                                const cleanTel = v.phone.replace(/\s+/g, '');
+                                return `
+                                <div class="bg-white p-3.5 rounded-2xl border ${v.is24h ? 'border-terracotta-500/30' : 'border-cream-200'} shadow-xs flex items-start justify-between gap-3">
+                                    <div class="min-w-0 flex-1">
+                                        <div class="flex items-center gap-1.5 mb-0.5">
+                                            ${v.is24h ? '<span class="text-[10px] font-extrabold bg-terracotta-500 text-white px-1.5 py-0.5 rounded">24/7</span>' : ''}
+                                            <span class="text-[10px] font-bold uppercase tracking-wider text-sage-700">${v.city}</span>
+                                        </div>
+                                        <h5 onclick="togglePlanDrawer(); openVetModal(${v.id})" class="font-bold text-sm text-bark-900 truncate cursor-pointer hover:text-sage-700">
+                                            ${v.name}
+                                        </h5>
+                                        <p class="text-xs text-bark-800/60 truncate mt-0.5">${v.address}</p>
+                                        <a href="tel:${cleanTel}" class="inline-flex items-center gap-1 text-xs font-extrabold text-terracotta-600 hover:text-terracotta-700 mt-1.5">
+                                            <i data-lucide="phone" class="w-3 h-3"></i>
+                                            <span>${v.phone}</span>
+                                        </a>
+                                    </div>
+                                    <button onclick="toggleVetFavorite(${v.id})" class="p-1.5 text-bark-800/40 hover:text-terracotta-600 transition-colors" title="Usuń">
+                                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    `}
+                </div>
+            `;
+
+            // SEKCJA 2: ZAPISANE MIEJSCA NA WYJAZD
+            html += `
+                <div>
+                    <div class="flex items-center justify-between mb-3">
+                        <h4 class="text-xs font-extrabold uppercase tracking-wider text-terracotta-600 flex items-center gap-1.5">
+                            <i data-lucide="map-pin" class="w-4 h-4"></i>
+                            <span>Zapisane miejsca na wyjazd</span>
+                        </h4>
+                        <span class="text-xs font-bold bg-terracotta-100 text-terracotta-700 px-2 py-0.5 rounded-full">${favPlaces.length}</span>
+                    </div>
+                    ${favPlaces.length === 0 ? `
+                        <p class="text-xs text-bark-800/60 bg-white p-3.5 rounded-2xl border border-cream-200">
+                            Brak zapisanych miejscówek spacerowych.
+                        </p>
+                    ` : `
+                        <div class="space-y-2.5">
+                            ${favPlaces.map(p => `
+                                <div class="bg-white p-3.5 rounded-2xl border border-cream-200 shadow-xs flex items-center gap-3.5">
+                                    <img src="${p.image}" alt="${p.name}" onerror="this.src='https://placehold.co/200x200/D96B43/FFFFFF?text=Pies'" class="w-14 h-14 rounded-xl object-cover shrink-0">
+                                    <div class="flex-1 min-w-0">
+                                        <span class="text-[10px] font-bold uppercase tracking-wider text-terracotta-600 block">${p.region}</span>
+                                        <h5 onclick="togglePlanDrawer(); openPlaceModal(${p.id})" class="font-bold text-sm text-bark-900 truncate cursor-pointer hover:text-terracotta-600">
+                                            ${p.name}
+                                        </h5>
+                                        <p class="text-xs text-bark-800/60 truncate mt-0.5">${p.address}</p>
+                                    </div>
+                                    <button onclick="toggleFavorite(${p.id})" class="p-1.5 text-bark-800/40 hover:text-terracotta-600 transition-colors" title="Usuń">
+                                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                            `).join('')}
+                        </div>
+                    `}
+                </div>
+            `;
+
+            container.innerHTML = html;
+            lucide.createIcons();
+        }
+
+        function copyPlanToClipboard() {
+            const favPlaces = places.filter(p => favorites.includes(p.id));
+            const favVets = vets.filter(v => vetFavorites.includes(v.id));
+
+            if (favPlaces.length === 0 && favVets.length === 0) {
+                showToast('Najpierw dodaj przynajmniej jedno miejsce lub weterynarza do planu!', 'neutral');
+                return;
+            }
+
+            let text = "🐾 MÓJ PSI PLAN PODRÓŻY (Łapą w Łapę)\n====================================\n\n";
+
+            if (favVets.length > 0) {
+                text += "🩺 AWARYJNE KONTAKTY WETERYNARYJNE (ICE):\n" +
+                    favVets.map((v, idx) => `${idx + 1}. ${v.name} (${v.city})${v.is24h ? ' [24/7]' : ''}\n   📞 Tel: ${v.phone}\n   📍 Adres: ${v.address}`).join('\n\n') + "\n\n";
+            }
+
+            if (favPlaces.length > 0) {
+                text += "🗺️ ZAPISANE MIEJSCA NA WYJAZD:\n" +
+                    favPlaces.map((p, idx) => `${idx + 1}. ${p.name} (${p.region})\n   📍 ${p.address}`).join('\n\n');
+            }
+
+            const textArea = document.createElement("textarea");
+            textArea.value = text;
+            document.body.appendChild(textArea);
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                showToast('Skopiowano Twój Psi Plan i kontakty ICE do schowka! 📋', 'success');
+            } catch (err) {
+                showToast('Nie udało się skopiować listy.', 'neutral');
+            }
+            document.body.removeChild(textArea);
+        }
+
+        // =========================================================================
+        // 7. DODAWANIE NOWEGO MIEJSCA ORAZ ZNANEGO WETERYNARZA
+        // =========================================================================
+        function openAddModal() {
+            const modal = document.getElementById('add-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeAddModal() {
+            const modal = document.getElementById('add-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        function openAddVetModal() {
+            const modal = document.getElementById('add-vet-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+            lucide.createIcons();
+        }
+
+        function closeAddVetModal() {
+            const modal = document.getElementById('add-vet-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        document.getElementById('add-place-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const name = document.getElementById('new-name').value.trim();
+            const category = document.getElementById('new-category').value;
+            const region = document.getElementById('new-region').value;
+            const address = document.getElementById('new-address').value.trim();
+            const description = document.getElementById('new-desc').value.trim();
+            const rules = document.getElementById('new-rules').value.trim() || 'Psy mile widziane pod opieką właściciela.';
+
+            const checkedAmenities = Array.from(document.querySelectorAll('input[name="new-amenities"]:checked')).map(el => el.value);
+
+            const categoryImages = {
+                'Kawiarnie & Gastro': 'https://images.unsplash.com/photo-1559925393-8be0ec4767c8?auto=format&fit=crop&w=900&q=80',
+                'Plaże & Jeziora': 'https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=900&q=80',
+                'Góry & Szlaki': 'https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=900&q=80',
+                'Noclegi & Glamping': 'https://images.unsplash.com/photo-1499696010180-025ef6e1a8f9?auto=format&fit=crop&w=900&q=80',
+                'Parki & Wybiegi': 'https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=900&q=80'
+            };
+
+            const newPlace = {
+                id: Date.now(),
+                name,
+                category,
+                region,
+                address,
+                rating: "5.0",
+                reviewsCount: 1,
+                image: categoryImages[category] || categoryImages['Parki & Wybiegi'],
+                description,
+                rules,
+                tip: "Miejsce polecone przez społeczność Łapą w Łapę!",
+                amenities: checkedAmenities.length > 0 ? checkedAmenities : ["Darmowy wstęp dla psa"]
+            };
+
+            places.unshift(newPlace);
+            savePlacesToStorage();
+            switchMode('places', false);
+            resetAllFilters();
+            closeAddModal();
+            e.target.reset();
+
+            showToast(`Dziękujemy! "${name}" zostało dodane do przewodnika 🐾`, 'success');
+            scrollToExplore();
+        });
+
+        document.getElementById('add-vet-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            const name = document.getElementById('vet-new-name').value.trim();
+            const doctor = document.getElementById('vet-new-doctor').value.trim();
+            const region = document.getElementById('vet-new-region').value;
+            const phone = document.getElementById('vet-new-phone').value.trim();
+            const address = document.getElementById('vet-new-address').value.trim();
+            const is24h = document.getElementById('vet-new-24h').checked;
+            const hoursInput = document.getElementById('vet-new-hours').value.trim();
+            const hours = is24h ? (hoursInput || 'Całodobowo 24/7 – dyżur weterynaryjny') : (hoursInput || 'Pn–Pt: 8:00–20:00');
+            const description = document.getElementById('vet-new-desc').value.trim();
+
+            // Wyciągnięcie nazwy miasta z początku adresu (przed przecinkiem)
+            const city = address.includes(',') ? address.split(',')[0].trim() : region;
+
+            const checkedSpecs = Array.from(document.querySelectorAll('input[name="vet-new-specs"]:checked')).map(el => el.value);
+            if (is24h && !checkedSpecs.includes('Całodobowe 24/7 / Pogotowie')) {
+                checkedSpecs.unshift('Całodobowe 24/7 / Pogotowie');
+            }
+
+            const checkedFeatures = Array.from(document.querySelectorAll('input[name="vet-new-features"]:checked')).map(el => el.value);
+            if (is24h && !checkedFeatures.includes('Dyżur 24/7')) {
+                checkedFeatures.unshift('Dyżur 24/7');
+            }
+
+            const newVet = {
+                id: Date.now(),
+                name,
+                doctor,
+                city,
+                region,
+                address,
+                phone,
+                hours,
+                is24h,
+                isCommunity: true,
+                specialties: checkedSpecs.length > 0 ? checkedSpecs : ["Interna i Profilaktyka"],
+                features: checkedFeatures.length > 0 ? checkedFeatures : ["Przyjazny lękliwym psom (Fear Free)"],
+                description
+            };
+
+            vets.unshift(newVet);
+            saveVetsToStorage();
+            switchMode('vets', false);
+            resetAllFilters();
+            closeAddVetModal();
+            e.target.reset();
+
+            showToast(`Dziękujemy! Gabinet "${name}" został dodany do bazy weterynarzy 🩺`, 'success');
+            scrollToExplore();
+        });
+
+        // =========================================================================
+        // 8. POWIADOMIENIA TOAST & INICJALIZACJA
+        // =========================================================================
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            
+            const bgClass = type === 'success' ? 'bg-bark-900 text-white' : 'bg-white text-bark-900 border border-cream-300';
+            toast.className = `${bgClass} px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-semibold flex items-center gap-2.5 transform transition-all duration-300 translate-y-2 opacity-0 pointer-events-auto`;
+            toast.innerHTML = `
+                <span class="w-2 h-2 rounded-full ${type === 'success' ? 'bg-terracotta-500' : 'bg-sage-500'}"></span>
+                <span>${message}</span>
+            `;
+
+            container.appendChild(toast);
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-2', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        // Zamknięcie modali klawiszem ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closePlaceModal();
+                closeAddModal();
+                closeVetModal();
+                closeAddVetModal();
+                const drawer = document.getElementById('plan-drawer');
+                if (!drawer.classList.contains('translate-x-full')) {
+                    togglePlanDrawer();
+                }
+            }
+        });
+
+        // Start aplikacji po załadowaniu DOM
+        window.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('places-badge-count').textContent = places.length;
+            document.getElementById('vets-badge-count').textContent = vets.length;
+            updateFavoritesBadge();
+            renderPlaces();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>

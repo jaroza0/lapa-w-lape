@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Łapa w Łapę – Przewodnik po miejscach przyjaznych psom w Polsce</title>
+    <title>Łapą w Łapę – Przewodnik po miejscach przyjaznych psom w Polsce</title>
     
     <!-- Google Fonts: Fraunces (ciepły, redakcyjny szeryf) + Plus Jakarta Sans (nowoczesny, czytelny) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -66,7 +66,7 @@
     </script>
 
     <style>
-        /* Niestandardowe style dla scrollbara i subtelnych animacji */
+        /* Niestandardowe style dla scrollbara, szlachetnej typografii i subtelnych animacji */
         body {
             background-color: #FDFBF7;
             color: #261D19;
@@ -74,8 +74,19 @@
         }
         
         .paw-pattern {
-            background-image: radial-gradient(#E2D1B8 1px, transparent 1px);
-            background-size: 24px 24px;
+            background-image: radial-gradient(rgba(217, 107, 67, 0.14) 1.25px, transparent 1.25px), radial-gradient(rgba(92, 124, 98, 0.12) 1.25px, #FDFBF7 1.25px);
+            background-size: 32px 32px;
+            background-position: 0 0, 16px 16px;
+        }
+
+        .hero-gradient {
+            background: linear-gradient(160deg, #FDFBF7 0%, #F9F2E7 55%, #F2EFE9 100%);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
         }
 
         /* Ukrycie scrollbara dla poziomych filtrów na mobile */
@@ -89,10 +100,17 @@
 
         @keyframes floatSlow {
             0%, 100% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-6px) rotate(2deg); }
+            50% { transform: translateY(-7px) rotate(1.5deg); }
+        }
+        @keyframes floatDelayed {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-6px) rotate(-1.5deg); }
         }
         .animate-float {
-            animation: floatSlow 5s ease-in-out infinite;
+            animation: floatSlow 5.5s ease-in-out infinite;
+        }
+        .animate-float-delayed {
+            animation: floatDelayed 6.5s ease-in-out 1.2s infinite;
         }
     </style>
 </head>
@@ -102,53 +120,49 @@
     <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
     <!-- NAWIGACJA -->
-    <header class="sticky top-0 z-40 bg-cream-50/90 backdrop-blur-md border-b border-cream-200 transition-all">
+    <header class="sticky top-0 z-40 bg-cream-50/85 backdrop-blur-xl border-b border-cream-200/90 shadow-[0_4px_24px_-12px_rgba(38,29,25,0.08)] transition-all">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
             <!-- Logo -->
-            <a href="#" class="flex items-center gap-3 group focus:outline-none">
-                <div class="w-11 h-11 rounded-2xl bg-terracotta-500 text-white flex items-center justify-center shadow-md group-hover:scale-105 group-hover:rotate-3 transition-transform">
+            <a href="#" class="flex items-center gap-3.5 group focus:outline-none">
+                <div class="relative w-12 h-12 rounded-2xl bg-gradient-to-br from-terracotta-500 to-terracotta-600 text-white flex items-center justify-center shadow-md shadow-terracotta-500/25 group-hover:scale-105 group-hover:-rotate-3 transition-all duration-300">
                     <i data-lucide="paw-print" class="w-6 h-6"></i>
+                    <span class="absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full bg-mustard-400 border-2 border-cream-50"></span>
                 </div>
                 <div>
                     <span class="font-serif font-extrabold text-xl sm:text-2xl tracking-tight text-bark-900 block leading-none">
-                        Łapa w Łapę
+                        Łapą w Łapę
                     </span>
-                    <span class="text-xs font-medium text-sage-600 tracking-wide">Psi Przewodnik po Polsce</span>
+                    <span class="text-[11px] font-bold uppercase tracking-widest text-sage-600 mt-1 block">Psi Przewodnik po Polsce</span>
                 </div>
             </a>
 
             <!-- Linki nawigacyjne (Desktop) -->
-            <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-bark-800">
-                <button onclick="switchMode('places', true)" id="nav-places-btn" class="text-terracotta-600 font-bold transition-colors flex items-center gap-1.5">
+            <nav class="hidden md:flex items-center gap-1.5 bg-cream-100/80 p-1.5 rounded-2xl border border-cream-200/80 text-sm font-semibold text-bark-800">
+                <button onclick="switchMode('places', true)" id="nav-places-btn" class="px-3.5 py-2 rounded-xl text-terracotta-600 font-bold transition-colors flex items-center gap-1.5">
                     <i data-lucide="compass" class="w-4 h-4"></i>
                     <span>Psiolubne Miejsca</span>
                 </button>
-                <button onclick="switchMode('vets', true)" id="nav-vets-btn" class="hover:text-terracotta-600 transition-colors flex items-center gap-1.5">
+                <button onclick="switchMode('vets', true)" id="nav-vets-btn" class="px-3.5 py-2 rounded-xl hover:text-terracotta-600 transition-colors flex items-center gap-1.5">
                     <i data-lucide="stethoscope" class="w-4 h-4 text-sage-600"></i>
                     <span>Gabinety Weterynaryjne</span>
                 </button>
-                <a href="#poradnik" class="hover:text-terracotta-600 transition-colors">Psia Etykieta</a>
-                <button onclick="handleHeaderAddClick()" id="nav-add-btn" class="hover:text-terracotta-600 transition-colors flex items-center gap-1.5">
+                <a href="#poradnik" class="px-3.5 py-2 rounded-xl hover:text-terracotta-600 transition-colors">Psia Etykieta</a>
+                <button onclick="handleHeaderAddClick()" id="nav-add-btn" class="px-3.5 py-2 rounded-xl hover:text-terracotta-600 transition-colors flex items-center gap-1.5">
                     <i data-lucide="plus-circle" class="w-4 h-4 text-terracotta-500"></i>
                     <span id="nav-add-label">Zgłoś miejsce</span>
                 </button>
             </nav>
 
             <!-- Przyciski akcji po prawej -->
-            <div class="flex items-center gap-2 sm:gap-3">
-                <button onclick="openAdminModal()" class="p-2.5 rounded-xl bg-cream-100 hover:bg-cream-200 text-bark-800 transition-colors flex items-center gap-1.5" title="Panel Administracyjny">
-                    <i data-lucide="shield-check" class="w-4 h-4 text-sage-700"></i>
-                    <span class="hidden lg:inline text-xs font-bold">Panel Admina</span>
-                </button>
-
-                <button onclick="handleHeaderAddClick()" class="md:hidden p-2.5 rounded-xl bg-cream-100 text-bark-800 hover:bg-cream-200 transition-colors" title="Dodaj miejsce lub weterynarza">
+            <div class="flex items-center gap-2.5 sm:gap-3">
+                <button onclick="handleHeaderAddClick()" class="md:hidden p-2.5 rounded-xl bg-cream-100 text-bark-800 hover:bg-cream-200 transition-colors border border-cream-200" title="Dodaj miejsce lub weterynarza">
                     <i data-lucide="plus" class="w-5 h-5"></i>
                 </button>
 
-                <button onclick="togglePlanDrawer()" class="relative flex items-center gap-2 bg-bark-900 hover:bg-terracotta-600 text-cream-50 px-4 py-2.5 rounded-2xl text-sm font-semibold transition-all shadow-sm active:scale-95">
-                    <i data-lucide="heart" class="w-4 h-4 fill-terracotta-500 text-terracotta-500"></i>
+                <button onclick="togglePlanDrawer()" class="group relative flex items-center gap-2.5 bg-bark-900 hover:bg-terracotta-600 text-cream-50 px-4 sm:px-5 py-2.5 rounded-2xl text-sm font-bold transition-all duration-300 shadow-md hover:shadow-lg hover:shadow-terracotta-500/20 active:scale-95">
+                    <i data-lucide="heart" class="w-4 h-4 fill-terracotta-500 text-terracotta-500 group-hover:fill-white group-hover:text-white transition-colors"></i>
                     <span class="hidden sm:inline">Mój Psi Plan</span>
-                    <span id="favorites-count" class="bg-mustard-400 text-bark-900 text-xs font-extrabold px-2 py-0.5 rounded-full min-w-[22px] text-center">
+                    <span id="favorites-count" class="bg-mustard-400 text-bark-900 text-xs font-extrabold px-2 py-0.5 rounded-full min-w-[24px] text-center shadow-xs">
                         0
                     </span>
                 </button>
@@ -157,7 +171,7 @@
     </header>
 
     <!-- SEKCJA HERO -->
-    <section class="relative pt-10 pb-16 sm:pt-16 sm:pb-24 paw-pattern overflow-hidden border-b border-cream-200">
+    <section class="relative pt-10 pb-16 sm:pt-16 sm:pb-24 hero-gradient paw-pattern overflow-hidden border-b border-cream-200">
         <!-- Dekoracyjne bloby w tle -->
         <div class="absolute -top-24 -right-24 w-96 h-96 bg-terracotta-100/60 rounded-full blur-3xl pointer-events-none"></div>
         <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-sage-100/80 rounded-full blur-3xl pointer-events-none"></div>
@@ -233,20 +247,74 @@
                     </div>
 
                     <!-- Szybkie statystyki zaufania -->
-                    <div class="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-xs sm:text-sm font-semibold text-bark-800/75">
-                        <div class="flex items-center gap-2">
-                            <span class="w-7 h-7 rounded-full bg-terracotta-100 text-terracotta-600 flex items-center justify-center font-bold">15+</span>
-                            <span>Zweryfikowanych miejscówek</span>
+                    <div class="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-4 sm:gap-6 text-xs sm:text-sm font-semibold text-bark-800/80">
+                        <div class="flex items-center gap-2.5 bg-white/80 backdrop-blur-xs px-3.5 py-2 rounded-2xl border border-cream-200 shadow-2xs">
+                            <span class="w-7 h-7 rounded-xl bg-terracotta-100 text-terracotta-600 flex items-center justify-center font-extrabold text-xs">100%</span>
+                            <span>Zweryfikowane przez psiarzy</span>
                         </div>
-                        <div class="flex items-center gap-2">
-                            <span class="w-7 h-7 rounded-full bg-sage-100 text-sage-600 flex items-center justify-center font-bold">+</span>
-                            <span>Własna baza polecanych weterynarzy</span>
+                        <div class="flex items-center gap-2.5 bg-white/80 backdrop-blur-xs px-3.5 py-2 rounded-2xl border border-cream-200 shadow-2xs">
+                            <span class="w-7 h-7 rounded-xl bg-sage-100 text-sage-600 flex items-center justify-center">
+                                <i data-lucide="stethoscope" class="w-4 h-4"></i>
+                            </span>
+                            <span>Kontakty ICE do weterynarzy</span>
                         </div>
-                        <div class="flex items-center gap-2">
-                            <span class="w-7 h-7 rounded-full bg-mustard-400/30 text-bark-900 flex items-center justify-center">
+                        <div class="flex items-center gap-2.5 bg-white/80 backdrop-blur-xs px-3.5 py-2 rounded-2xl border border-cream-200 shadow-2xs">
+                            <span class="w-7 h-7 rounded-xl bg-mustard-400/30 text-bark-900 flex items-center justify-center">
                                 <i data-lucide="bone" class="w-4 h-4"></i>
                             </span>
                             <span>Tworzone przez społeczność</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Prawa kolumna: Redakcyjna kompozycja wizualna dla miłośników psów -->
+                <div class="lg:col-span-5 relative hidden sm:block">
+                    <div class="relative mx-auto max-w-md lg:max-w-none">
+                        <!-- Dekoracyjna ramka w tle -->
+                        <div class="absolute -inset-3 bg-gradient-to-tr from-terracotta-500/20 via-mustard-400/20 to-sage-500/20 rounded-[2.75rem] rotate-2 blur-xs"></div>
+                        
+                        <!-- Główne zdjęcie w ramce -->
+                        <div class="relative rounded-[2.5rem] overflow-hidden border-4 border-white shadow-2xl aspect-[4/4.6] bg-cream-200">
+                            <img 
+                                src="https://images.unsplash.com/photo-1530281700549-e82e7bf110d6?auto=format&fit=crop&w=950&q=85" 
+                                alt="Szczęśliwy pies na plaży nad polskim morzem" 
+                                onerror="this.src='https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=950&q=85'"
+                                class="w-full h-full object-cover object-center"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-bark-900/75 via-bark-900/10 to-transparent"></div>
+                            
+                            <!-- Dolny podpis wewnątrz zdjęcia -->
+                            <div class="absolute bottom-5 left-5 right-5 text-white">
+                                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-[11px] font-bold mb-2 border border-white/25">
+                                    <i data-lucide="sparkles" class="w-3.5 h-3.5 text-mustard-400"></i>
+                                    <span>Polecane na weekend</span>
+                                </div>
+                                <p class="font-serif text-xl font-bold leading-snug">
+                                    Plaże, szlaki i kawiarnie, w których Twój pies jest gościem honorowym
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Pływająca karta 1 (Góra-Lewo) -->
+                        <div class="animate-float absolute -top-5 -left-6 glass-card p-3.5 rounded-2xl shadow-xl border border-white flex items-center gap-3 max-w-[235px]">
+                            <div class="w-11 h-11 rounded-xl bg-terracotta-100 text-terracotta-600 flex items-center justify-center shrink-0 text-xl">
+                                🦴
+                            </div>
+                            <div>
+                                <p class="text-xs font-extrabold text-bark-900 leading-tight">Miska wody & Puppuccino</p>
+                                <p class="text-[11px] font-medium text-bark-800/70 mt-0.5">Sprawdzone udogodnienia w lokalach</p>
+                            </div>
+                        </div>
+
+                        <!-- Pływająca karta 2 (Dół-Prawo) -->
+                        <div class="animate-float-delayed absolute -bottom-5 -right-4 glass-card p-3.5 rounded-2xl shadow-xl border border-white flex items-center gap-3 max-w-[245px]">
+                            <div class="w-11 h-11 rounded-xl bg-sage-100 text-sage-700 flex items-center justify-center shrink-0">
+                                <i data-lucide="shield-check" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-extrabold text-bark-900 leading-tight">Bezpieczna podróż 24/7</p>
+                                <p class="text-[11px] font-medium text-bark-800/70 mt-0.5">Zapisz numery ICE do weterynarzy</p>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -542,20 +610,54 @@
     </section>
 
     <!-- STOPKA -->
-    <footer class="bg-bark-900 text-cream-200 py-12">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
-            <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-terracotta-500 text-white flex items-center justify-center">
-                    <i data-lucide="paw-print" class="w-5 h-5"></i>
+    <footer class="bg-bark-900 text-cream-200 pt-14 pb-10 border-t border-bark-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-white/10">
+                <div class="md:col-span-5 space-y-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-terracotta-500 to-terracotta-600 text-white flex items-center justify-center shadow-md">
+                            <i data-lucide="paw-print" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <span class="font-serif font-extrabold text-xl text-white block leading-none">Łapą w Łapę</span>
+                            <span class="text-xs text-mustard-400 font-semibold tracking-wide">Psi Przewodnik po Polsce</span>
+                        </div>
+                    </div>
+                    <p class="text-xs sm:text-sm text-cream-300/75 leading-relaxed max-w-md pt-1">
+                        Odkrywaj Polskę razem ze swoim czworonogiem. Zweryfikowane psiolubne miejsca, baza polecanych klinik weterynaryjnych oraz zasady psiej etykiety w jednym miejscu.
+                    </p>
                 </div>
-                <div>
-                    <span class="font-serif font-bold text-lg text-white block leading-none">Łapa w Łapę</span>
-                    <span class="text-xs text-cream-300/70">Psi Przewodnik po Polsce</span>
+
+                <div class="md:col-span-4 space-y-2.5">
+                    <p class="text-xs font-extrabold uppercase tracking-wider text-white">Szybka nawigacja</p>
+                    <ul class="space-y-2 text-xs sm:text-sm text-cream-300/80">
+                        <li><button onclick="switchMode('places', true)" class="hover:text-mustard-400 transition-colors">🐾 Katalog psiolubnych miejsc</button></li>
+                        <li><button onclick="switchMode('vets', true)" class="hover:text-mustard-400 transition-colors">🩺 Baza gabinetów weterynaryjnych</button></li>
+                        <li><a href="#poradnik" class="hover:text-mustard-400 transition-colors">📖 Psia etykieta i savoir-vivre</a></li>
+                        <li><button onclick="togglePlanDrawer()" class="hover:text-mustard-400 transition-colors">❤️ Mój Psi Plan i kontakty ICE</button></li>
+                    </ul>
+                </div>
+
+                <div class="md:col-span-3 space-y-2.5">
+                    <p class="text-xs font-extrabold uppercase tracking-wider text-white">Współtwórz przewodnik</p>
+                    <p class="text-xs text-cream-300/75 leading-relaxed">
+                        Znasz miejsce przyjazne psom lub zaufanego weterynarza? Dodaj wpis i pomóż innym opiekunom.
+                    </p>
+                    <div class="pt-1 flex flex-wrap gap-2">
+                        <button onclick="openAddModal()" class="px-3.5 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold transition-colors">
+                            + Zgłoś miejsce
+                        </button>
+                        <button onclick="openAddVetModal()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition-colors">
+                            + Dodaj weterynarza
+                        </button>
+                    </div>
                 </div>
             </div>
-            <p class="text-xs text-cream-300/70 text-center md:text-right">
-                Stworzone z miłości do psów i wspólnych podróży 🐾 • Pamiętaj o sprzątaniu po swoim pupilu!
-            </p>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-cream-300/65">
+                <p>© 2026 Łapą w Łapę • Stworzone z miłości do psów i wspólnych podróży 🐾</p>
+                <p>Pamiętaj o sprzątaniu po swoim pupilu i aktualnej adresówce!</p>
+            </div>
         </div>
     </footer>
 
@@ -985,114 +1087,6 @@
         </div>
     </aside>
 
-    <!-- ===================================================================== -->
-    <!-- MODAL 5: PANEL ADMINISTRACYJNY (LOGOWANIE + EDYCJA/USUWANIE OGŁOSZEŃ) -->
-    <!-- ===================================================================== -->
-    <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-bark-900/75 backdrop-blur-sm">
-        <div class="bg-cream-50 w-full max-w-4xl rounded-[2rem] shadow-2xl border border-cream-200 overflow-hidden max-h-[92vh] flex flex-col">
-            <!-- Nagłówek modala admina -->
-            <div class="px-6 py-5 bg-bark-900 text-cream-50 flex items-center justify-between shrink-0">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-terracotta-500 text-white flex items-center justify-center">
-                        <i data-lucide="shield-check" class="w-5 h-5"></i>
-                    </div>
-                    <div>
-                        <h3 class="font-serif text-xl font-bold leading-none">Panel Administracyjny</h3>
-                        <p class="text-xs text-cream-300/75 mt-1">Moderacja ogłoszeń miejsc i gabinetów weterynaryjnych</p>
-                    </div>
-                </div>
-                <div class="flex items-center gap-2">
-                    <button id="admin-logout-btn" onclick="logoutAdmin()" class="hidden px-3.5 py-2 rounded-xl bg-white/10 hover:bg-terracotta-500 text-xs font-bold text-white transition-colors">
-                        Wyloguj
-                    </button>
-                    <button onclick="closeAdminModal()" class="w-9 h-9 rounded-full hover:bg-white/10 flex items-center justify-center text-cream-200">
-                        <i data-lucide="x" class="w-5 h-5"></i>
-                    </button>
-                </div>
-            </div>
-
-            <!-- WIDOK 1: FORMULARZ LOGOWANIA -->
-            <div id="admin-login-view" class="p-8 sm:p-12 max-w-md mx-auto w-full my-auto">
-                <div class="text-center mb-6">
-                    <div class="w-14 h-14 rounded-2xl bg-terracotta-100 text-terracotta-600 flex items-center justify-center mx-auto mb-3">
-                        <i data-lucide="lock" class="w-7 h-7"></i>
-                    </div>
-                    <h4 class="font-serif text-2xl font-bold text-bark-900">Strefa Administratora</h4>
-                    <p class="text-xs text-bark-800/70 mt-1">Zaloguj się, aby sprawdzić, edytować lub usunąć wpisy dodane przez odwiedzających.</p>
-                </div>
-
-                <form id="admin-login-form" class="space-y-4">
-                    <div>
-                        <label class="block text-xs font-bold uppercase tracking-wider text-bark-800/70 mb-1.5">Login administratora</label>
-                        <input type="text" id="admin-login-input" required autocomplete="username" placeholder="Wpisz login..." class="w-full px-4 py-3 rounded-xl bg-white border border-cream-200 text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-500">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold uppercase tracking-wider text-bark-800/70 mb-1.5">Hasło</label>
-                        <input type="password" id="admin-password-input" required autocomplete="current-password" placeholder="Wpisz hasło..." class="w-full px-4 py-3 rounded-xl bg-white border border-cream-200 text-sm focus:outline-none focus:ring-2 focus:ring-terracotta-500">
-                    </div>
-
-                    <p id="admin-login-error" class="hidden text-xs font-bold text-terracotta-600 bg-terracotta-50 border border-terracotta-500/20 px-3.5 py-2.5 rounded-xl">
-                        Nieprawidłowy login lub hasło. Spróbuj ponownie.
-                    </p>
-
-                    <button type="submit" class="w-full py-3.5 rounded-xl bg-bark-900 hover:bg-terracotta-600 text-white text-sm font-bold transition-colors shadow-md">
-                        Zaloguj do panelu
-                    </button>
-                </form>
-            </div>
-
-            <!-- WIDOK 2: WNĘTRZE PANELU ADMINISTRACYJNEGO -->
-            <div id="admin-dashboard-view" class="hidden flex-1 flex flex-col overflow-hidden">
-                <!-- Pasek zakładek panelu admina -->
-                <div class="px-6 py-3 bg-white border-b border-cream-200 flex flex-wrap items-center justify-between gap-3 shrink-0">
-                    <div class="flex items-center gap-2">
-                        <button onclick="switchAdminTab('places')" id="admin-tab-places" class="px-4 py-2 rounded-xl text-xs font-bold bg-bark-900 text-white transition-all">
-                            🐾 Miejsca (<span id="admin-places-count">0</span>)
-                        </button>
-                        <button onclick="switchAdminTab('vets')" id="admin-tab-vets" class="px-4 py-2 rounded-xl text-xs font-bold bg-cream-100 text-bark-800 hover:bg-cream-200 transition-all">
-                            🩺 Weterynarze (<span id="admin-vets-count">0</span>)
-                        </button>
-                        <button onclick="switchAdminTab('settings')" id="admin-tab-settings" class="px-4 py-2 rounded-xl text-xs font-bold bg-cream-100 text-bark-800 hover:bg-cream-200 transition-all">
-                            🔑 Zmień login / hasło
-                        </button>
-                    </div>
-                    <span class="text-[11px] font-semibold text-sage-700 bg-sage-50 px-3 py-1 rounded-lg border border-sage-500/20">
-                        Wpisy odwiedzających oznaczone są odznaką „Od odwiedzającego”
-                    </span>
-                </div>
-
-                <!-- Lista ogłoszeń do moderacji -->
-                <div id="admin-list-container" class="p-6 overflow-y-auto space-y-3 flex-1">
-                    <!-- Generowane dynamicznie przez JS -->
-                </div>
-
-                <!-- Formularz edycji ogłoszenia (ukryty dopóki nie klikniesz Edytuj) -->
-                <div id="admin-edit-container" class="hidden p-6 overflow-y-auto flex-1">
-                    <!-- Generowane dynamicznie przez JS -->
-                </div>
-
-                <!-- Ustawienia loginu i hasła admina -->
-                <div id="admin-settings-container" class="hidden p-6 overflow-y-auto flex-1">
-                    <form id="admin-credentials-form" class="max-w-md space-y-4 bg-white p-6 rounded-2xl border border-cream-200">
-                        <h4 class="font-serif text-lg font-bold text-bark-900">Zmiana danych logowania</h4>
-                        <p class="text-xs text-bark-800/70">Ustaw własny login i tajne hasło dostępne wyłącznie dla Ciebie.</p>
-                        <div>
-                            <label class="block text-xs font-bold uppercase tracking-wider text-bark-800/70 mb-1.5">Nowy login</label>
-                            <input type="text" id="admin-set-login" required class="w-full px-4 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold uppercase tracking-wider text-bark-800/70 mb-1.5">Nowe hasło</label>
-                            <input type="password" id="admin-set-password" required minlength="4" class="w-full px-4 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm">
-                        </div>
-                        <button type="submit" class="px-5 py-2.5 rounded-xl bg-sage-600 hover:bg-sage-700 text-white text-xs font-bold shadow-sm">
-                            Zapisz nowe dane dostępu
-                        </button>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </div>
-
     <!-- SKRYPT LOGIKI APLIKACJI -->
     <script>
         // =========================================================================
@@ -1470,7 +1464,7 @@
                 const fallbackUrl = `https://placehold.co/800x600/E2EAE2/374D3B?text=${encodeURIComponent(place.name)}`;
 
                 return `
-                <article class="group bg-white rounded-[1.75rem] border border-cream-200 overflow-hidden shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                <article class="group bg-white rounded-[2rem] border border-cream-200/90 overflow-hidden shadow-card hover:shadow-card-hover hover:-translate-y-1.5 transition-all duration-300 flex flex-col">
                     <!-- Zdjęcie -->
                     <div class="relative h-56 bg-cream-200 overflow-hidden cursor-pointer" onclick="openPlaceModal(${place.id})">
                         <img 
@@ -1574,7 +1568,7 @@
                 const cleanTel = vet.phone.replace(/\s+/g, '');
 
                 return `
-                <article class="group bg-white rounded-[1.75rem] border ${vet.is24h ? 'border-terracotta-500/30' : 'border-cream-200'} overflow-hidden shadow-card hover:shadow-card-hover hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                <article class="group bg-white rounded-[2rem] border ${vet.is24h ? 'border-terracotta-500/35' : 'border-cream-200/90'} overflow-hidden shadow-card hover:shadow-card-hover hover:-translate-y-1.5 transition-all duration-300 flex flex-col">
                     <!-- Górny pasek karty weterynaryjnej -->
                     <div class="p-6 pb-4 bg-gradient-to-br ${vet.is24h ? 'from-terracotta-50/90 via-cream-50 to-white' : 'from-sage-50/90 via-cream-50 to-white'} border-b border-cream-200/70">
                         <div class="flex items-start justify-between gap-3 mb-3">
@@ -2277,366 +2271,6 @@
         });
 
         // =========================================================================
-        // 7B. PANEL ADMINISTRACYJNY (LOGOWANIE, EDYCJA I USUWANIE OGŁOSZEŃ)
-        // =========================================================================
-        const DEFAULT_ADMIN_CREDS = { login: 'admin', password: 'LapaAdmin2026!' };
-        let adminCreds = JSON.parse(localStorage.getItem('lapa_admin_creds_v1')) || DEFAULT_ADMIN_CREDS;
-        let isAdminAuthenticated = sessionStorage.getItem('lapa_admin_auth') === 'true';
-        let currentAdminTab = 'places';
-
-        function openAdminModal() {
-            const modal = document.getElementById('admin-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            document.body.style.overflow = 'hidden';
-            updateAdminModalView();
-            lucide.createIcons();
-        }
-
-        function closeAdminModal() {
-            const modal = document.getElementById('admin-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-            document.body.style.overflow = '';
-        }
-
-        function updateAdminModalView() {
-            const loginView = document.getElementById('admin-login-view');
-            const dashView = document.getElementById('admin-dashboard-view');
-            const logoutBtn = document.getElementById('admin-logout-btn');
-
-            if (isAdminAuthenticated) {
-                loginView.classList.add('hidden');
-                dashView.classList.remove('hidden');
-                logoutBtn.classList.remove('hidden');
-                document.getElementById('admin-set-login').value = adminCreds.login;
-                switchAdminTab(currentAdminTab);
-            } else {
-                loginView.classList.remove('hidden');
-                dashView.classList.add('hidden');
-                logoutBtn.classList.add('hidden');
-                document.getElementById('admin-login-error').classList.add('hidden');
-            }
-        }
-
-        document.getElementById('admin-login-form').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const loginVal = document.getElementById('admin-login-input').value.trim();
-            const passVal = document.getElementById('admin-password-input').value;
-
-            if (loginVal === adminCreds.login && passVal === adminCreds.password) {
-                isAdminAuthenticated = true;
-                sessionStorage.setItem('lapa_admin_auth', 'true');
-                e.target.reset();
-                updateAdminModalView();
-                showToast('Zalogowano do Panelu Administracyjnego 🔒', 'success');
-            } else {
-                document.getElementById('admin-login-error').classList.remove('hidden');
-            }
-        });
-
-        function logoutAdmin() {
-            isAdminAuthenticated = false;
-            sessionStorage.removeItem('lapa_admin_auth');
-            updateAdminModalView();
-            showToast('Wylogowano z Panelu Admina', 'neutral');
-        }
-
-        document.getElementById('admin-credentials-form').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const newLogin = document.getElementById('admin-set-login').value.trim();
-            const newPass = document.getElementById('admin-set-password').value;
-            if (!newLogin || !newPass) return;
-
-            adminCreds = { login: newLogin, password: newPass };
-            localStorage.setItem('lapa_admin_creds_v1', JSON.stringify(adminCreds));
-            document.getElementById('admin-set-password').value = '';
-            showToast('Zapisano nowy login i hasło administratora! 🔑', 'success');
-        });
-
-        function switchAdminTab(tab) {
-            currentAdminTab = tab;
-            document.getElementById('admin-places-count').textContent = places.length;
-            document.getElementById('admin-vets-count').textContent = vets.length;
-
-            const tabPlaces = document.getElementById('admin-tab-places');
-            const tabVets = document.getElementById('admin-tab-vets');
-            const tabSettings = document.getElementById('admin-tab-settings');
-
-            [tabPlaces, tabVets, tabSettings].forEach(btn => {
-                btn.className = "px-4 py-2 rounded-xl text-xs font-bold bg-cream-100 text-bark-800 hover:bg-cream-200 transition-all";
-            });
-
-            const listContainer = document.getElementById('admin-list-container');
-            const editContainer = document.getElementById('admin-edit-container');
-            const settingsContainer = document.getElementById('admin-settings-container');
-
-            editContainer.classList.add('hidden');
-
-            if (tab === 'settings') {
-                tabSettings.className = "px-4 py-2 rounded-xl text-xs font-bold bg-bark-900 text-white transition-all";
-                listContainer.classList.add('hidden');
-                settingsContainer.classList.remove('hidden');
-            } else {
-                settingsContainer.classList.add('hidden');
-                listContainer.classList.remove('hidden');
-                if (tab === 'places') {
-                    tabPlaces.className = "px-4 py-2 rounded-xl text-xs font-bold bg-bark-900 text-white transition-all";
-                    renderAdminPlacesList();
-                } else {
-                    tabVets.className = "px-4 py-2 rounded-xl text-xs font-bold bg-sage-600 text-white transition-all";
-                    renderAdminVetsList();
-                }
-            }
-            lucide.createIcons();
-        }
-
-        function renderAdminPlacesList() {
-            const container = document.getElementById('admin-list-container');
-            if (places.length === 0) {
-                container.innerHTML = `<p class="text-sm text-bark-800/70 text-center py-8">Brak miejsc w bazie.</p>`;
-                return;
-            }
-
-            container.innerHTML = places.map(p => `
-                <div class="bg-white p-4 rounded-2xl border ${p.isUserSubmitted ? 'border-terracotta-500/40 bg-terracotta-50/20' : 'border-cream-200'} flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div class="min-w-0 flex-1">
-                        <div class="flex flex-wrap items-center gap-2 mb-1">
-                            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-lg bg-cream-100 text-bark-800">${p.category}</span>
-                            <span class="text-[11px] font-semibold text-bark-800/60">${p.region}</span>
-                            ${p.isUserSubmitted ? '<span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg bg-mustard-400/40 text-bark-900">🆕 Od odwiedzającego</span>' : ''}
-                        </div>
-                        <h5 class="font-bold text-sm text-bark-900">${p.name}</h5>
-                        <p class="text-xs text-bark-800/70 truncate">${p.address}</p>
-                    </div>
-                    <div class="flex items-center gap-2 shrink-0">
-                        <button onclick="openAdminEditPlace(${p.id})" class="px-3.5 py-2 rounded-xl bg-sage-100 hover:bg-sage-600 text-sage-700 hover:text-white text-xs font-bold transition-colors flex items-center gap-1.5">
-                            <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
-                            <span>Edytuj</span>
-                        </button>
-                        <button onclick="deleteAdminPlace(${p.id})" class="px-3.5 py-2 rounded-xl bg-terracotta-100 hover:bg-terracotta-600 text-terracotta-700 hover:text-white text-xs font-bold transition-colors flex items-center gap-1.5">
-                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                            <span>Usuń</span>
-                        </button>
-                    </div>
-                </div>
-            `).join('');
-            lucide.createIcons();
-        }
-
-        function renderAdminVetsList() {
-            const container = document.getElementById('admin-list-container');
-            if (vets.length === 0) {
-                container.innerHTML = `<p class="text-sm text-bark-800/70 text-center py-8">Brak dodanych gabinetów weterynaryjnych.</p>`;
-                return;
-            }
-
-            container.innerHTML = vets.map(v => `
-                <div class="bg-white p-4 rounded-2xl border border-sage-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <div class="min-w-0 flex-1">
-                        <div class="flex flex-wrap items-center gap-2 mb-1">
-                            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-lg bg-sage-100 text-sage-700">${v.city} (${v.region})</span>
-                            ${v.is24h ? '<span class="text-[11px] font-extrabold px-2 py-0.5 rounded-lg bg-terracotta-500 text-white">24/7</span>' : ''}
-                            <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg bg-mustard-400/40 text-bark-900">🆕 Od odwiedzającego</span>
-                        </div>
-                        <h5 class="font-bold text-sm text-bark-900">${v.name} — ${v.doctor}</h5>
-                        <p class="text-xs text-bark-800/70">${v.address} • Tel: ${v.phone}</p>
-                    </div>
-                    <div class="flex items-center gap-2 shrink-0">
-                        <button onclick="openAdminEditVet(${v.id})" class="px-3.5 py-2 rounded-xl bg-sage-100 hover:bg-sage-600 text-sage-700 hover:text-white text-xs font-bold transition-colors flex items-center gap-1.5">
-                            <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
-                            <span>Edytuj</span>
-                        </button>
-                        <button onclick="deleteAdminVet(${v.id})" class="px-3.5 py-2 rounded-xl bg-terracotta-100 hover:bg-terracotta-600 text-terracotta-700 hover:text-white text-xs font-bold transition-colors flex items-center gap-1.5">
-                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                            <span>Usuń</span>
-                        </button>
-                    </div>
-                </div>
-            `).join('');
-            lucide.createIcons();
-        }
-
-        function openAdminEditPlace(id) {
-            const p = places.find(item => item.id === id);
-            if (!p) return;
-
-            document.getElementById('admin-list-container').classList.add('hidden');
-            const editContainer = document.getElementById('admin-edit-container');
-            editContainer.classList.remove('hidden');
-
-            editContainer.innerHTML = `
-                <form onsubmit="saveAdminEditedPlace(event, ${p.id})" class="space-y-4 bg-white p-6 rounded-2xl border border-cream-200">
-                    <div class="flex items-center justify-between border-b border-cream-200 pb-3">
-                        <h4 class="font-serif text-lg font-bold text-bark-900">Edycja ogłoszenia miejsca</h4>
-                        <button type="button" onclick="switchAdminTab('places')" class="text-xs font-bold text-bark-800/70 hover:text-bark-900">← Wróć do listy</button>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold uppercase text-bark-800/70 mb-1">Nazwa miejsca</label>
-                        <input type="text" id="edit-place-name" value="${p.name.replace(/"/g, '&quot;')}" required class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm">
-                    </div>
-                    <div class="grid sm:grid-cols-2 gap-3">
-                        <div>
-                            <label class="block text-xs font-bold uppercase text-bark-800/70 mb-1">Kategoria</label>
-                            <select id="edit-place-cat" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm">
-                                ${['Kawiarnie & Gastro', 'Plaże & Jeziora', 'Góry & Szlaki', 'Noclegi & Glamping', 'Parki & Wybiegi'].map(c => `<option value="${c}" ${p.category === c ? 'selected' : ''}>${c}</option>`).join('')}
-                            </select>
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold uppercase text-bark-800/70 mb-1">Region</label>
-                            <input type="text" id="edit-place-region" value="${p.region.replace(/"/g, '&quot;')}" required class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm">
-                        </div>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold uppercase text-bark-800/70 mb-1">Adres / lokalizacja</label>
-                        <input type="text" id="edit-place-address" value="${p.address.replace(/"/g, '&quot;')}" required class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold uppercase text-bark-800/70 mb-1">Zasady dla psów</label>
-                        <input type="text" id="edit-place-rules" value="${(p.rules || '').replace(/"/g, '&quot;')}" class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold uppercase text-bark-800/70 mb-1">Opis</label>
-                        <textarea id="edit-place-desc" rows="3" required class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm">${p.description}</textarea>
-                    </div>
-                    <div class="flex justify-end gap-2 pt-2">
-                        <button type="button" onclick="switchAdminTab('places')" class="px-4 py-2 rounded-xl text-xs font-bold text-bark-800 hover:bg-cream-100">Anuluj</button>
-                        <button type="submit" class="px-5 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-bold">Zapisz zmiany</button>
-                    </div>
-                </form>
-            `;
-        }
-
-        function saveAdminEditedPlace(e, id) {
-            e.preventDefault();
-            const idx = places.findIndex(item => item.id === id);
-            if (idx === -1) return;
-
-            places[idx] = {
-                ...places[idx],
-                name: document.getElementById('edit-place-name').value.trim(),
-                category: document.getElementById('edit-place-cat').value,
-                region: document.getElementById('edit-place-region').value.trim(),
-                address: document.getElementById('edit-place-address').value.trim(),
-                rules: document.getElementById('edit-place-rules').value.trim(),
-                description: document.getElementById('edit-place-desc').value.trim()
-            };
-
-            savePlacesToStorage();
-            renderPlaces();
-            renderPlanDrawer();
-            switchAdminTab('places');
-            showToast('Zaktualizowano wpis miejsca ✅', 'success');
-        }
-
-        function deleteAdminPlace(id) {
-            const p = places.find(item => item.id === id);
-            if (!p) return;
-            places = places.filter(item => item.id !== id);
-            favorites = favorites.filter(favId => favId !== id);
-            savePlacesToStorage();
-            saveFavoritesToStorage();
-            renderPlaces();
-            switchAdminTab('places');
-            showToast(`Usunięto ogłoszenie "${p.name}" 🗑️`, 'neutral');
-        }
-
-        function openAdminEditVet(id) {
-            const v = vets.find(item => item.id === id);
-            if (!v) return;
-
-            document.getElementById('admin-list-container').classList.add('hidden');
-            const editContainer = document.getElementById('admin-edit-container');
-            editContainer.classList.remove('hidden');
-
-            editContainer.innerHTML = `
-                <form onsubmit="saveAdminEditedVet(event, ${v.id})" class="space-y-4 bg-white p-6 rounded-2xl border border-cream-200">
-                    <div class="flex items-center justify-between border-b border-cream-200 pb-3">
-                        <h4 class="font-serif text-lg font-bold text-bark-900">Edycja wpisu weterynarza</h4>
-                        <button type="button" onclick="switchAdminTab('vets')" class="text-xs font-bold text-bark-800/70 hover:text-bark-900">← Wróć do listy</button>
-                    </div>
-                    <div class="grid sm:grid-cols-2 gap-3">
-                        <div>
-                            <label class="block text-xs font-bold uppercase text-bark-800/70 mb-1">Nazwa gabinetu</label>
-                            <input type="text" id="edit-vet-name" value="${v.name.replace(/"/g, '&quot;')}" required class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold uppercase text-bark-800/70 mb-1">Lekarz weterynarii</label>
-                            <input type="text" id="edit-vet-doctor" value="${v.doctor.replace(/"/g, '&quot;')}" required class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm">
-                        </div>
-                    </div>
-                    <div class="grid sm:grid-cols-2 gap-3">
-                        <div>
-                            <label class="block text-xs font-bold uppercase text-bark-800/70 mb-1">Telefon</label>
-                            <input type="text" id="edit-vet-phone" value="${v.phone.replace(/"/g, '&quot;')}" required class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold uppercase text-bark-800/70 mb-1">Godziny otwarcia</label>
-                            <input type="text" id="edit-vet-hours" value="${v.hours.replace(/"/g, '&quot;')}" required class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm">
-                        </div>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold uppercase text-bark-800/70 mb-1">Adres</label>
-                        <input type="text" id="edit-vet-address" value="${v.address.replace(/"/g, '&quot;')}" required class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm">
-                    </div>
-                    <div>
-                        <label class="flex items-center gap-2 text-xs font-bold text-terracotta-700 cursor-pointer">
-                            <input type="checkbox" id="edit-vet-24h" ${v.is24h ? 'checked' : ''} class="accent-terracotta-500 w-4 h-4">
-                            <span>Dyżur całodobowy 24/7</span>
-                        </label>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold uppercase text-bark-800/70 mb-1">Opis / rekomendacja</label>
-                        <textarea id="edit-vet-desc" rows="3" required class="w-full px-3.5 py-2.5 rounded-xl bg-cream-50 border border-cream-200 text-sm">${v.description}</textarea>
-                    </div>
-                    <div class="flex justify-end gap-2 pt-2">
-                        <button type="button" onclick="switchAdminTab('vets')" class="px-4 py-2 rounded-xl text-xs font-bold text-bark-800 hover:bg-cream-100">Anuluj</button>
-                        <button type="submit" class="px-5 py-2 rounded-xl bg-sage-600 hover:bg-sage-700 text-white text-xs font-bold">Zapisz zmiany</button>
-                    </div>
-                </form>
-            `;
-        }
-
-        function saveAdminEditedVet(e, id) {
-            e.preventDefault();
-            const idx = vets.findIndex(item => item.id === id);
-            if (idx === -1) return;
-
-            const address = document.getElementById('edit-vet-address').value.trim();
-            const city = address.includes(',') ? address.split(',')[0].trim() : vets[idx].city;
-
-            vets[idx] = {
-                ...vets[idx],
-                name: document.getElementById('edit-vet-name').value.trim(),
-                doctor: document.getElementById('edit-vet-doctor').value.trim(),
-                phone: document.getElementById('edit-vet-phone').value.trim(),
-                hours: document.getElementById('edit-vet-hours').value.trim(),
-                address,
-                city,
-                is24h: document.getElementById('edit-vet-24h').checked,
-                description: document.getElementById('edit-vet-desc').value.trim()
-            };
-
-            saveVetsToStorage();
-            renderVets();
-            renderPlanDrawer();
-            switchAdminTab('vets');
-            showToast('Zaktualizowano wpis weterynarza ✅', 'success');
-        }
-
-        function deleteAdminVet(id) {
-            const v = vets.find(item => item.id === id);
-            if (!v) return;
-            vets = vets.filter(item => item.id !== id);
-            vetFavorites = vetFavorites.filter(favId => favId !== id);
-            saveVetsToStorage();
-            saveFavoritesToStorage();
-            renderVets();
-            switchAdminTab('vets');
-            showToast(`Usunięto wpis "${v.name}" 🗑️`, 'neutral');
-        }
-
-        // =========================================================================
         // 8. POWIADOMIENIA TOAST & INICJALIZACJA
         // =========================================================================
         function showToast(message, type = 'success') {
@@ -2668,7 +2302,6 @@
                 closeAddModal();
                 closeVetModal();
                 closeAddVetModal();
-                closeAdminModal();
                 const drawer = document.getElementById('plan-drawer');
                 if (!drawer.classList.contains('translate-x-full')) {
                     togglePlanDrawer();
